@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:weatherwise/core/theme/weather_palette.dart';
 import 'package:weatherwise/features/weather/domain/weather_condition.dart';
 import 'package:weatherwise/features/weather/presentation/background/cloud_painter.dart';
 import 'package:weatherwise/features/weather/presentation/background/lightning_painter.dart';
@@ -24,6 +25,25 @@ Widget _background(
     ),
   ),
 );
+
+/// The colors of the gradient that is really painted, read from the
+/// [DecoratedBox] under the [AnimatedContainer] (not the target it is given).
+List<Color> _paintedGradient(WidgetTester tester) {
+  final box = tester.widget<DecoratedBox>(
+    find.descendant(
+      of: find.byType(AnimatedContainer),
+      matching: find.byType(DecoratedBox),
+    ),
+  );
+  final decoration = box.decoration as BoxDecoration;
+  return (decoration.gradient! as LinearGradient).colors;
+}
+
+List<Color> _palette(WeatherCondition condition) => WeatherPalette.of(
+  condition,
+  isDay: true,
+  themeBrightness: Brightness.light,
+).gradient;
 
 void main() {
   group('WeatherBackground', () {
@@ -114,6 +134,22 @@ void main() {
         _background(WeatherCondition.rain, child: Text('a', key: key)),
       );
       expect(tester.element(find.byKey(key)), same(before));
+    });
+
+    testWidgets('paints the first sky at once, without a fade', (tester) async {
+      await tester.pumpWidget(_background(null));
+      await tester.pumpWidget(_background(WeatherCondition.clear));
+      await tester.pump();
+      expect(_paintedGradient(tester), _palette(WeatherCondition.clear));
+    });
+
+    testWidgets('fades from one condition to another', (tester) async {
+      await tester.pumpWidget(_background(WeatherCondition.clear));
+      await tester.pumpWidget(_background(WeatherCondition.rain));
+      await tester.pump();
+      expect(_paintedGradient(tester), isNot(_palette(WeatherCondition.rain)));
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(_paintedGradient(tester), _palette(WeatherCondition.rain));
     });
   });
 

@@ -35,60 +35,78 @@ class HomePage extends ConsumerWidget {
       label: Text(l10n.savedLocationsAdd),
     );
 
-    // The app bar and the backdrop follow the location on screen; without
-    // its weather they stay the plain theme.
     final base = Theme.of(context);
-    final bundle = selected == null
-        ? null
-        : ref.watch(weatherProvider(selected)).value;
+
+    return _Backdrop(
+      appBar: AppBar(
+        actions: [
+          if (selected != null) _RefreshAction(location: selected),
+          IconButton(
+            onPressed: () => context.go('/locations'),
+            tooltip: l10n.savedLocationsTitle,
+            icon: const Icon(Icons.location_city),
+          ),
+          IconButton(
+            onPressed: () => context.go('/settings'),
+            tooltip: l10n.settingsTitle,
+            icon: const Icon(Icons.settings),
+          ),
+        ],
+      ),
+      child: SafeArea(
+        child: switch (selected) {
+          // The position can take long (or forever, while a browser's
+          // permission prompt goes unanswered); adding a city must not
+          // wait.
+          null when loading => _FindingLocation(action: addCity),
+          null => MessageView(
+            icon: Icons.location_city,
+            title: l10n.homeNoLocationTitle,
+            body: l10n.homeNoLocationBody,
+            action: addCity,
+          ),
+          _ => LocationsPager(
+            locations: locations,
+            selected: selected,
+            onSelected: ref.read(selectedLocationProvider.notifier).select,
+            pageBuilder: (context, location) => _LocationWeather(
+              location: location,
+              themeBrightness: base.brightness,
+            ),
+          ),
+        },
+      ),
+    );
+  }
+}
+
+/// The scaffold of [HomePage]: the app bar and the backdrop follow the
+/// location on screen; without its weather they stay the plain theme.
+///
+/// It watches the weather itself rather than taking it from [HomePage], so
+/// the backdrop is fed by the same provider as the page on screen.
+class _Backdrop extends ConsumerWidget {
+  const new({required this.appBar, required this.child});
+
+  final PreferredSizeWidget appBar;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final base = Theme.of(context);
+    final bundle = ref.watch(selectedBundleProvider);
     final palette = bundle == null ? null : _paletteOf(bundle, base.brightness);
 
     return Theme(
       data: palette == null ? base : AppTheme.onWeather(palette),
       child: Scaffold(
         extendBodyBehindAppBar: true,
-        appBar: AppBar(
-          actions: [
-            if (selected != null) _RefreshAction(location: selected),
-            IconButton(
-              onPressed: () => context.go('/locations'),
-              tooltip: l10n.savedLocationsTitle,
-              icon: const Icon(Icons.location_city),
-            ),
-            IconButton(
-              onPressed: () => context.go('/settings'),
-              tooltip: l10n.settingsTitle,
-              icon: const Icon(Icons.settings),
-            ),
-          ],
-        ),
+        appBar: appBar,
         body: WeatherBackground(
           condition: bundle?.current.condition,
           isDay: bundle?.current.isDay ?? true,
           themeBrightness: base.brightness,
-          child: SafeArea(
-            child: switch (selected) {
-              // The position can take long (or forever, while a browser's
-              // permission prompt goes unanswered); adding a city must not
-              // wait.
-              null when loading => _FindingLocation(action: addCity),
-              null => MessageView(
-                icon: Icons.location_city,
-                title: l10n.homeNoLocationTitle,
-                body: l10n.homeNoLocationBody,
-                action: addCity,
-              ),
-              _ => LocationsPager(
-                locations: locations,
-                selected: selected,
-                onSelected: ref.read(selectedLocationProvider.notifier).select,
-                pageBuilder: (context, location) => _LocationWeather(
-                  location: location,
-                  themeBrightness: base.brightness,
-                ),
-              ),
-            },
-          ),
+          child: child,
         ),
       ),
     );

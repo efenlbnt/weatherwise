@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:weatherwise/core/error/app_failure.dart';
 import 'package:weatherwise/core/error/result.dart';
+import 'package:weatherwise/features/locations/presentation/locations_controller.dart';
 import 'package:weatherwise/features/weather/data/weather_providers.dart';
 import 'package:weatherwise/features/weather/domain/location.dart';
 import 'package:weatherwise/features/weather/domain/weather_bundle.dart';
@@ -84,4 +85,15 @@ class Weather extends _$Weather {
     _refreshTimer?.cancel();
     _refreshTimer = Timer(weatherRefreshInterval, ref.invalidateSelf);
   }
+}
+
+/// The forecast of the selected location, `null` while there is none to show.
+///
+/// The app bar and the backdrop follow the location on screen through this
+/// one provider, so they never depend on a watch that comes and goes with
+/// the selection.
+@riverpod
+WeatherBundle? selectedBundle(Ref ref) {
+  final selected = ref.watch(selectedLocationProvider);
+  return selected == null ? null : ref.watch(weatherProvider(selected)).value;
 }

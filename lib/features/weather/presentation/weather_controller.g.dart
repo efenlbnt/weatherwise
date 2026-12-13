@@ -118,3 +118,61 @@ abstract class _$Weather extends $AsyncNotifier<WeatherBundle> {
     return element.handleCreate(ref, () => build(_$args));
   }
 }
+
+/// The forecast of the selected location, `null` while there is none to show.
+///
+/// The app bar and the backdrop follow the location on screen through this
+/// one provider, so they never depend on a watch that comes and goes with
+/// the selection.
+
+@ProviderFor(selectedBundle)
+final selectedBundleProvider = SelectedBundleProvider._();
+
+/// The forecast of the selected location, `null` while there is none to show.
+///
+/// The app bar and the backdrop follow the location on screen through this
+/// one provider, so they never depend on a watch that comes and goes with
+/// the selection.
+
+final class SelectedBundleProvider
+    extends $FunctionalProvider<WeatherBundle?, WeatherBundle?, WeatherBundle?>
+    with $Provider<WeatherBundle?> {
+  /// The forecast of the selected location, `null` while there is none to show.
+  ///
+  /// The app bar and the backdrop follow the location on screen through this
+  /// one provider, so they never depend on a watch that comes and goes with
+  /// the selection.
+  SelectedBundleProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'selectedBundleProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$selectedBundleHash();
+
+  @$internal
+  @override
+  $ProviderElement<WeatherBundle?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  WeatherBundle? create(Ref ref) {
+    return selectedBundle(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(WeatherBundle? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<WeatherBundle?>(value),
+    );
+  }
+}
+
+String _$selectedBundleHash() => r'2f579760af00c739223db1509a3815e2f33e99eb';

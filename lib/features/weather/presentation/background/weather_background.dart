@@ -47,6 +47,11 @@ class _WeatherBackgroundState extends State<WeatherBackground>
 
   bool _reduceMotion = false;
 
+  /// The first sky appears at once instead of fading in from the plain
+  /// surface: in a background tab animations do not advance, and the page
+  /// would stay unreadable (light text on the light surface) until shown.
+  bool _skipFade = false;
+
   bool get _hasEffect => switch (widget.condition) {
     null || WeatherCondition.unknown => false,
     _ => true,
@@ -70,6 +75,7 @@ class _WeatherBackgroundState extends State<WeatherBackground>
   @override
   void didUpdateWidget(WeatherBackground oldWidget) {
     super.didUpdateWidget(oldWidget);
+    _skipFade = oldWidget.condition == null && widget.condition != null;
     _syncTicker();
   }
 
@@ -90,7 +96,7 @@ class _WeatherBackgroundState extends State<WeatherBackground>
             themeBrightness: widget.themeBrightness,
           );
     final surface = Theme.of(context).colorScheme.surface;
-    final duration = _reduceMotion ? Duration.zero : _fade;
+    final duration = _reduceMotion || _skipFade ? Duration.zero : _fade;
 
     return Stack(
       fit: StackFit.expand,
