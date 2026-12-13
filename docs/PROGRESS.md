@@ -12,7 +12,7 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 | 06 | Önbellek ve offline mod | ✅ Tamamlandı | 2026-12-13 | 572 test (gerçek önbellekle iki oturumlu offline akış testi dahil). Web'de önbellek (localStorage) elle doğrulandı; gerçek cihazda uçak modu ve tarayıcıda ağ kesintisi elle DENENMEDİ |
 | 07 | Dinamik arka planlar ve animasyonlar | ✅ Tamamlandı | 2026-12-13 | 825 test (kontrast testleri + golden'lar). Web release'te açık gece elle doğrulandı; diğer koşullar golden ile. DOĞRULANMADI: profil modunda 60 fps (DevTools), gerçek cihazda durum çubuğu, tarayıcıda prefers-reduced-motion. Demo GIF alınmadı |
 | 08 | Ayarlar ve yerelleştirme | ✅ Tamamlandı | 2026-12-13 | 934 test. Web'de ayarlar ekranı elle doğrulandı (°F/mph, Türkçe, kalıcılık, `/settings` derin bağlantı). Arka plan sekmesinde yüklenince zeminin gelmemesi adım 09'da çözüldü |
-| 09 | Testler, web demo, APK ve README | 🚧 Devam ediyor | 2026-12-14 | Kod tarafı bitti: 967 test, kapsam %98,8 (CI eşiği %95 + outfit domain %100), deploy/release iş akışları, ikon + splash, final README + CHANGELOG. Canlı demo YAYINDA ve doğrulandı (https://efenlbnt.github.io/weatherwise/ — şehir arama, ekleme, hava durumu, arka plan). BEKLEYEN (kullanıcı): 4 imzalama secret'ı + `v1.0.0` etiketi → APK release (imzalı release henüz DOĞRULANMADI) |
+| 09 | Testler, web demo, APK ve README | ✅ Tamamlandı | 2026-12-14 | 967 test, kapsam %98,8 (CI eşiği %95 + outfit domain %100). Canlı demo yayında ve doğrulandı (https://efenlbnt.github.io/weatherwise/). `v1.0.0` release'i yayında: imzalı APK (56 MB) indirilip `apksigner` ile doğrulandı (release anahtarı, `com.efenlbnt.weatherwise` 1.0.0). DOĞRULANMADI: APK'nın cihaz/emülatörde kurulup çalıştırılması |
 
 ## Alınan kararlar
 <!-- Şef: önemli teknik kararları buraya tarihleriyle yaz (ör. "2026-12-01 — Grafik kütüphanesi olarak X seçildi, çünkü ...") -->
@@ -65,4 +65,4 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 
 ## Son oturum
 <!-- Şef: her oturum sonunda 2-3 satırlık özet ve sıradaki adımı yaz -->
-2026-12-14 — Adım 01–08 tamam; Adım 09'un kod tarafı tamam ve push edildi. Pages açıldı (kullanıcı onayıyla, şef), canlı demo yayında ve tarayıcıda doğrulandı. Kalan: (1) kullanıcı `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` secret'larını ekler → kullanıcı onayıyla `v1.0.0` etiketi atılır ve Release'teki APK doğrulanır; (2) ardından Adım 09 ✅ yapılır.
+2026-12-14 — Yol haritasındaki 9 adımın tamamı bitti. Canlı demo GitHub Pages'te, `v1.0.0` imzalı APK GitHub Release'te. Sıradaki iş yok; fikirler `docs/BACKLOG.md`'de. Elle doğrulanması önerilenler: APK'yı gerçek telefonda kurup konum izni ve uçak modunu denemek; canlı demoda tarayıcı konum iznini denemek; profil modunda 60 fps ölçümü; iOS derlemesi (CocoaPods gerekir).
