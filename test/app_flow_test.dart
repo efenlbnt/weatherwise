@@ -24,6 +24,11 @@ void main() {
       onGetWeather: (location) => Success(weatherBundle(location: location)),
     );
 
+    // Looping weather icons would keep `pumpAndSettle` from settling.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
     await tester.pumpWidget(
       ProviderScope(
         overrides: [

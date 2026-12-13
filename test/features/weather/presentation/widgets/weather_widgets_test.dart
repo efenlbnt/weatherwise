@@ -2,11 +2,13 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:weatherwise/core/error/app_failure.dart';
+import 'package:weatherwise/features/weather/domain/weather_condition.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/current_conditions.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/daily_forecast_list.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/hourly_forecast_section.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/weather_details_grid.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/weather_error_view.dart';
+import 'package:weatherwise/features/weather/presentation/widgets/weather_icon.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/weather_skeleton.dart';
 
 import '../../../../helpers/pump_app.dart';
@@ -47,7 +49,9 @@ void main() {
       expect(find.text('H: 7°  L: 3°'), findsOneWidget);
       expect(find.bySemanticsLabel('High 7°, low 3°'), findsOneWidget);
       // It is night in the fixture.
-      expect(find.byIcon(Icons.nightlight_round), findsOneWidget);
+      final icon = tester.widget<WeatherIcon>(find.byType(WeatherIcon));
+      expect(icon.condition, WeatherCondition.clear);
+      expect(icon.isDay, isFalse);
     });
 
     testWidgets('is localized in Turkish', (tester) async {

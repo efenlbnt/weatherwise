@@ -10,11 +10,14 @@ import 'fakes.dart';
 extension PumpApp on WidgetTester {
   /// Pumps [body] inside a localized [MaterialApp] (English unless [locale]
   /// says otherwise) and [Scaffold], over a fake [sensitivityRepository]
-  /// (an empty one unless given).
+  /// (an empty one unless given). [disableAnimations] mimics the platform's
+  /// reduce-motion flag, which keeps looping icons from stalling
+  /// `pumpAndSettle`.
   Future<void> pumpApp(
     Widget body, {
     Locale locale = const Locale('en'),
     SensitivityRepository? sensitivityRepository,
+    bool disableAnimations = true,
   }) => pumpWidget(
     ProviderScope(
       overrides: [
@@ -31,6 +34,11 @@ extension PumpApp on WidgetTester {
         ],
         supportedLocales: AppLocalizations.supportedLocales,
         locale: locale,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(disableAnimations: disableAnimations),
+          child: child!,
+        ),
         home: Scaffold(body: body),
       ),
     ),

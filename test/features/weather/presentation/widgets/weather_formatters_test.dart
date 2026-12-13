@@ -232,32 +232,4 @@ void main() {
       expect(conditionLabel(tr, WeatherCondition.rain), 'Yağmurlu');
     });
   });
-
-  group('conditionIcon', () {
-    test('every condition has a day and a night icon', () {
-      // The switch is exhaustive; this guards against a throwing branch.
-      for (final condition in WeatherCondition.values) {
-        expect(conditionIcon(condition, isDay: true), isA<IconData>());
-        expect(conditionIcon(condition, isDay: false), isA<IconData>());
-      }
-    });
-
-    test('a clear night does not show the sun', () {
-      expect(
-        conditionIcon(WeatherCondition.clear, isDay: false),
-        isNot(conditionIcon(WeatherCondition.clear, isDay: true)),
-      );
-      expect(
-        conditionIcon(WeatherCondition.partlyCloudy, isDay: false),
-        isNot(conditionIcon(WeatherCondition.partlyCloudy, isDay: true)),
-      );
-    });
-
-    test('conditions are told apart by day', () {
-      final icons = WeatherCondition.values
-          .map((condition) => conditionIcon(condition, isDay: true))
-          .toSet();
-      expect(icons, hasLength(WeatherCondition.values.length));
-    });
-  });
 }

@@ -2,9 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:weatherwise/core/error/app_failure.dart';
+import 'package:weatherwise/core/theme/app_theme.dart';
+import 'package:weatherwise/core/theme/weather_palette.dart';
 import 'package:weatherwise/core/widgets/message_view.dart';
 import 'package:weatherwise/features/locations/presentation/locations_controller.dart';
 import 'package:weatherwise/features/weather/domain/location.dart';
+import 'package:weatherwise/features/weather/domain/weather_bundle.dart';
+import 'package:weatherwise/features/weather/presentation/background/weather_background.dart';
 import 'package:weatherwise/features/weather/presentation/locations_pager.dart';
 import 'package:weatherwise/features/weather/presentation/weather_controller.dart';
 import 'package:weatherwise/features/weather/presentation/weather_view.dart';
@@ -31,40 +35,67 @@ class HomePage extends ConsumerWidget {
       label: Text(l10n.savedLocationsAdd),
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        actions: [
-          if (selected != null) _RefreshAction(location: selected),
-          IconButton(
-            onPressed: () => context.go('/locations'),
-            tooltip: l10n.savedLocationsTitle,
-            icon: const Icon(Icons.location_city),
+    // The app bar and the backdrop follow the location on screen; without
+    // its weather they stay the plain theme.
+    final base = Theme.of(context);
+    final bundle = selected == null
+        ? null
+        : ref.watch(weatherProvider(selected)).value;
+    final palette = bundle == null ? null : _paletteOf(bundle, base.brightness);
+
+    return Theme(
+      data: palette == null ? base : AppTheme.onWeather(palette),
+      child: Scaffold(
+        extendBodyBehindAppBar: true,
+        appBar: AppBar(
+          actions: [
+            if (selected != null) _RefreshAction(location: selected),
+            IconButton(
+              onPressed: () => context.go('/locations'),
+              tooltip: l10n.savedLocationsTitle,
+              icon: const Icon(Icons.location_city),
+            ),
+          ],
+        ),
+        body: WeatherBackground(
+          condition: bundle?.current.condition,
+          isDay: bundle?.current.isDay ?? true,
+          themeBrightness: base.brightness,
+          child: SafeArea(
+            child: switch (selected) {
+              // The position can take long (or forever, while a browser's
+              // permission prompt goes unanswered); adding a city must not
+              // wait.
+              null when loading => _FindingLocation(action: addCity),
+              null => MessageView(
+                icon: Icons.location_city,
+                title: l10n.homeNoLocationTitle,
+                body: l10n.homeNoLocationBody,
+                action: addCity,
+              ),
+              _ => LocationsPager(
+                locations: locations,
+                selected: selected,
+                onSelected: ref.read(selectedLocationProvider.notifier).select,
+                pageBuilder: (context, location) => _LocationWeather(
+                  location: location,
+                  themeBrightness: base.brightness,
+                ),
+              ),
+            },
           ),
-        ],
-      ),
-      body: SafeArea(
-        child: switch (selected) {
-          // The position can take long (or forever, while a browser's
-          // permission prompt goes unanswered); adding a city must not wait.
-          null when loading => _FindingLocation(action: addCity),
-          null => MessageView(
-            icon: Icons.location_city,
-            title: l10n.homeNoLocationTitle,
-            body: l10n.homeNoLocationBody,
-            action: addCity,
-          ),
-          _ => LocationsPager(
-            locations: locations,
-            selected: selected,
-            onSelected: ref.read(selectedLocationProvider.notifier).select,
-            pageBuilder: (context, location) =>
-                _LocationWeather(location: location),
-          ),
-        },
+        ),
       ),
     );
   }
 }
+
+WeatherPalette _paletteOf(WeatherBundle bundle, Brightness themeBrightness) =>
+    WeatherPalette.of(
+      bundle.current.condition,
+      isDay: bundle.current.isDay,
+      themeBrightness: themeBrightness,
+    );
 
 /// Fetches the weather of [location] again; a failure is told in a snack bar.
 Future<void> _refreshWeather(
@@ -161,9 +192,12 @@ class _FindingLocation extends StatelessWidget {
 
 /// One page: the weather of [location], or its loading or error state.
 class _LocationWeather extends ConsumerWidget {
-  const new({required this.location});
+  const new({required this.location, required this.themeBrightness});
 
   final Location location;
+
+  /// Brightness of the app theme, which the page's own theme replaces.
+  final Brightness themeBrightness;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -172,15 +206,19 @@ class _LocationWeather extends ConsumerWidget {
 
     // Weather on screen stays there, even when a later refresh failed.
     if (weather.value case final bundle?) {
-      return RefreshIndicator(
-        onRefresh: () => _refreshWeather(context, ref, location),
-        child: _PageScroll(
-          child: WeatherView(
-            bundle: bundle,
-            locationName: location.isCurrent
-                ? l10n.currentLocation
-                : location.name,
-            isOffline: weather.error is NetworkFailure,
+      // Each page reads over its own backdrop, also while it slides in.
+      return Theme(
+        data: AppTheme.onWeather(_paletteOf(bundle, themeBrightness)),
+        child: RefreshIndicator(
+          onRefresh: () => _refreshWeather(context, ref, location),
+          child: _PageScroll(
+            child: WeatherView(
+              bundle: bundle,
+              locationName: location.isCurrent
+                  ? l10n.currentLocation
+                  : location.name,
+              isOffline: weather.error is NetworkFailure,
+            ),
           ),
         ),
       );

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:weatherwise/features/weather/domain/hourly_forecast.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/hourly_chart_data.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/weather_formatters.dart';
+import 'package:weatherwise/features/weather/presentation/widgets/weather_icon.dart';
 import 'package:weatherwise/l10n/generated/app_localizations.dart';
 
 /// Next 24 hours: temperature curve on top, chance of precipitation below.
@@ -145,10 +146,13 @@ class _HourLabels extends StatelessWidget {
               children: [
                 _SlotText(formatHour(l10n, hour.time), style: style),
                 const SizedBox(height: 6),
-                Icon(
-                  conditionIcon(hour.condition, isDay: hour.isDay),
-                  size: 22,
-                  color: theme.colorScheme.primary,
+                IconTheme(
+                  data: IconThemeData(color: theme.colorScheme.primary),
+                  child: WeatherIcon(
+                    condition: hour.condition,
+                    isDay: hour.isDay,
+                    size: 22,
+                  ),
                 ),
               ],
             ),

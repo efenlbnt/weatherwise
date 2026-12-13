@@ -22,3 +22,7 @@ Kapsam dışı ama ileride yapılabilecek fikirler.
 - Gün sınırını aşmış önbelleği tamamen gizlemek yerine kırpılmış olarak göster (geçmiş saatler/günler atılır, kıyafet kartı gizlenir)
 - Silinen şehrin `weather_cache_<id>` kaydını temizle
 - `Weather.build` ile `refresh()` yarışı: `build` de `_generation` kontrolü yapsın
+- Kıyafet parçaları için paketlenmiş ikonlar (emoji fontu web'de ilk açılışta geç iniyor, bazı emojiler zayıf eşleşiyor)
+- Şehirler arası kaydırmada tema da yumuşak geçsin (şu an yeni sayfanın metni kısa süre eski arka planın üstünde)
+- Arka plan performansı: profil modunda ölçüm (önce sis/kapalı hava); yağmur/kar painter'larında kare başına `Color` tahsisini kaldır
+- Demo GIF (`docs/media/`)

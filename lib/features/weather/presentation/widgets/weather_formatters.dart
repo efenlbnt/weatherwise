@@ -1,5 +1,4 @@
 import 'package:intl/intl.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:weatherwise/features/weather/domain/weather_condition.dart';
 import 'package:weatherwise/l10n/generated/app_localizations.dart';
 
@@ -80,22 +79,4 @@ String conditionLabel(AppLocalizations l10n, WeatherCondition condition) =>
       WeatherCondition.showers => l10n.conditionShowers,
       WeatherCondition.thunderstorm => l10n.conditionThunderstorm,
       WeatherCondition.unknown => l10n.conditionUnknown,
-    };
-
-/// The only place that picks a condition icon (animated ones come in
-/// step 07).
-IconData conditionIcon(WeatherCondition condition, {required bool isDay}) =>
-    switch (condition) {
-      WeatherCondition.clear => isDay ? Icons.wb_sunny : Icons.nightlight_round,
-      WeatherCondition.partlyCloudy =>
-        isDay ? Icons.cloud_queue : Icons.nights_stay,
-      WeatherCondition.cloudy => Icons.cloud,
-      WeatherCondition.fog => Icons.foggy,
-      WeatherCondition.drizzle => Icons.grain,
-      WeatherCondition.rain => Icons.water_drop,
-      WeatherCondition.freezingRain => Icons.severe_cold,
-      WeatherCondition.snow => Icons.ac_unit,
-      WeatherCondition.showers => Icons.umbrella,
-      WeatherCondition.thunderstorm => Icons.thunderstorm,
-      WeatherCondition.unknown => Icons.help_outline,
     };

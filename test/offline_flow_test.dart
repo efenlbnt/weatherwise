@@ -45,6 +45,11 @@ void main() {
   /// One app session: the real repository and cache over the mocked [dio],
   /// the stored data shared through the in-memory preferences.
   Future<void> openApp(WidgetTester tester, {required DateTime now}) async {
+    // Looping weather icons would keep `pumpAndSettle` from settling.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
     await tester.pumpWidget(
       ProviderScope(
         overrides: [

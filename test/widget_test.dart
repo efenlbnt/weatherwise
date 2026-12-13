@@ -15,6 +15,11 @@ import 'helpers/weather.dart';
 void main() {
   testWidgets('app starts on the home screen with the weather of the current '
       'location', (tester) async {
+    // Looping weather icons would keep `pumpAndSettle` from settling.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
     await tester.pumpWidget(
       ProviderScope(
         // Fakes instead of the geolocator, shared_preferences and dio

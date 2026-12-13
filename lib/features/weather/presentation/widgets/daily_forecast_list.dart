@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:weatherwise/features/weather/domain/daily_forecast.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/daily_range.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/weather_formatters.dart';
+import 'package:weatherwise/features/weather/presentation/widgets/weather_icon.dart';
 import 'package:weatherwise/l10n/generated/app_localizations.dart';
 
 /// One row per day with a bar that places the day's temperature range inside
@@ -106,10 +107,13 @@ class _DailyRow extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      conditionIcon(day.condition, isDay: true),
-                      size: 22,
-                      color: colorScheme.primary,
+                    IconTheme(
+                      data: IconThemeData(color: colorScheme.primary),
+                      child: WeatherIcon(
+                        condition: day.condition,
+                        isDay: true,
+                        size: 22,
+                      ),
                     ),
                     if (chance > 0)
                       FittedBox(
