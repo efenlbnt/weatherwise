@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:weatherwise/core/error/result.dart';
 import 'package:weatherwise/features/locations/domain/location_service.dart';
 import 'package:weatherwise/features/locations/domain/saved_locations_repository.dart';
@@ -46,15 +48,32 @@ class FakeSavedLocationsRepository implements SavedLocationsRepository {
 }
 
 /// Answers every search with [results] and records the queries.
+///
+/// [getWeather] hands out [weather] in order (a future stays pending until
+/// the test completes it); once the queue is empty it asks [onGetWeather].
 class FakeWeatherRepository implements WeatherRepository {
-  new({this.results = const []});
+  new({
+    this.results = const [],
+    List<FutureOr<Result<WeatherBundle>>> weather = const [],
+    this.onGetWeather,
+  }) : weather = [...weather];
 
   final List<Location> results;
   final List<String> queries = [];
 
+  final List<FutureOr<Result<WeatherBundle>>> weather;
+  FutureOr<Result<WeatherBundle>> Function(Location location)? onGetWeather;
+
+  /// The location of every [getWeather] call.
+  final List<Location> weatherRequests = [];
+
   @override
-  Future<Result<WeatherBundle>> getWeather(Location location) =>
-      throw UnimplementedError();
+  Future<Result<WeatherBundle>> getWeather(Location location) async {
+    weatherRequests.add(location);
+    if (weather.isNotEmpty) return await weather.removeAt(0);
+    if (onGetWeather case final answer?) return await answer(location);
+    throw StateError('No weather queued for ${location.name}');
+  }
 
   @override
   Future<Result<List<Location>>> searchLocations(

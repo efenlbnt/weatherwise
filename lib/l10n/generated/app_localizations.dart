@@ -253,6 +253,299 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a city to see its weather.'**
   String get homeNoLocationBody;
+
+  /// No description provided for @homeLocatingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can also add a city yourself.'**
+  String get homeLocatingBody;
+
+  /// No description provided for @homePageIndicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Location {current} of {total}'**
+  String homePageIndicator(int current, int total);
+
+  /// No description provided for @homePageIndicatorShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {name}'**
+  String homePageIndicatorShow(String name);
+
+  /// No description provided for @homeRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get homeRefresh;
+
+  /// No description provided for @errorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The weather service isn\'t responding. Please try again later.'**
+  String get errorServer;
+
+  /// No description provided for @weatherErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the weather'**
+  String get weatherErrorTitle;
+
+  /// No description provided for @weatherLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading weather…'**
+  String get weatherLoading;
+
+  /// No description provided for @weatherToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get weatherToday;
+
+  /// No description provided for @weatherFeelsLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Feels like {temperature}'**
+  String weatherFeelsLike(String temperature);
+
+  /// No description provided for @weatherHighLow.
+  ///
+  /// In en, this message translates to:
+  /// **'H: {high}  L: {low}'**
+  String weatherHighLow(String high, String low);
+
+  /// No description provided for @weatherHighLowSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'High {high}, low {low}'**
+  String weatherHighLowSemantics(String high, String low);
+
+  /// No description provided for @weatherPrecipitationChance.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} chance of precipitation'**
+  String weatherPrecipitationChance(String percent);
+
+  /// No description provided for @unitKmh.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} km/h'**
+  String unitKmh(String value);
+
+  /// No description provided for @unitMm.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} mm'**
+  String unitMm(String value);
+
+  /// No description provided for @valueUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'–'**
+  String get valueUnavailable;
+
+  /// No description provided for @windDirectionN.
+  ///
+  /// In en, this message translates to:
+  /// **'N'**
+  String get windDirectionN;
+
+  /// No description provided for @windDirectionNE.
+  ///
+  /// In en, this message translates to:
+  /// **'NE'**
+  String get windDirectionNE;
+
+  /// No description provided for @windDirectionE.
+  ///
+  /// In en, this message translates to:
+  /// **'E'**
+  String get windDirectionE;
+
+  /// No description provided for @windDirectionSE.
+  ///
+  /// In en, this message translates to:
+  /// **'SE'**
+  String get windDirectionSE;
+
+  /// No description provided for @windDirectionS.
+  ///
+  /// In en, this message translates to:
+  /// **'S'**
+  String get windDirectionS;
+
+  /// No description provided for @windDirectionSW.
+  ///
+  /// In en, this message translates to:
+  /// **'SW'**
+  String get windDirectionSW;
+
+  /// No description provided for @windDirectionW.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get windDirectionW;
+
+  /// No description provided for @windDirectionNW.
+  ///
+  /// In en, this message translates to:
+  /// **'NW'**
+  String get windDirectionNW;
+
+  /// No description provided for @conditionClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get conditionClear;
+
+  /// No description provided for @conditionPartlyCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly cloudy'**
+  String get conditionPartlyCloudy;
+
+  /// No description provided for @conditionCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloudy'**
+  String get conditionCloudy;
+
+  /// No description provided for @conditionFog.
+  ///
+  /// In en, this message translates to:
+  /// **'Fog'**
+  String get conditionFog;
+
+  /// No description provided for @conditionDrizzle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drizzle'**
+  String get conditionDrizzle;
+
+  /// No description provided for @conditionRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get conditionRain;
+
+  /// No description provided for @conditionFreezingRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Freezing rain'**
+  String get conditionFreezingRain;
+
+  /// No description provided for @conditionSnow.
+  ///
+  /// In en, this message translates to:
+  /// **'Snow'**
+  String get conditionSnow;
+
+  /// No description provided for @conditionShowers.
+  ///
+  /// In en, this message translates to:
+  /// **'Showers'**
+  String get conditionShowers;
+
+  /// No description provided for @conditionThunderstorm.
+  ///
+  /// In en, this message translates to:
+  /// **'Thunderstorm'**
+  String get conditionThunderstorm;
+
+  /// No description provided for @conditionUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get conditionUnknown;
+
+  /// No description provided for @detailWind.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind'**
+  String get detailWind;
+
+  /// No description provided for @detailHumidity.
+  ///
+  /// In en, this message translates to:
+  /// **'Humidity'**
+  String get detailHumidity;
+
+  /// No description provided for @detailUv.
+  ///
+  /// In en, this message translates to:
+  /// **'UV index'**
+  String get detailUv;
+
+  /// No description provided for @detailSunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise'**
+  String get detailSunrise;
+
+  /// No description provided for @detailSunset.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get detailSunset;
+
+  /// No description provided for @detailPrecipitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Precipitation'**
+  String get detailPrecipitation;
+
+  /// No description provided for @uvLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get uvLow;
+
+  /// No description provided for @uvModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get uvModerate;
+
+  /// No description provided for @uvHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get uvHigh;
+
+  /// No description provided for @uvVeryHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Very high'**
+  String get uvVeryHigh;
+
+  /// No description provided for @uvExtreme.
+  ///
+  /// In en, this message translates to:
+  /// **'Extreme'**
+  String get uvExtreme;
+
+  /// No description provided for @hourlyForecastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly forecast'**
+  String get hourlyForecastTitle;
+
+  /// No description provided for @hourlyForecastSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Next {hours} hours: between {low} and {high}, up to {precipitation} chance of precipitation.'**
+  String hourlyForecastSemantics(
+    int hours,
+    String low,
+    String high,
+    String precipitation,
+  );
+
+  /// No description provided for @dailyForecastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily forecast'**
+  String get dailyForecastTitle;
 }
 
 class _AppLocalizationsDelegate

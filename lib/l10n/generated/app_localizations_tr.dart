@@ -98,4 +98,172 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get homeNoLocationBody => 'Hava durumunu görmek için bir şehir ekle.';
+
+  @override
+  String get homeLocatingBody => 'İstersen kendin de bir şehir ekleyebilirsin.';
+
+  @override
+  String homePageIndicator(int current, int total) {
+    return 'Konum $current / $total';
+  }
+
+  @override
+  String homePageIndicatorShow(String name) {
+    return 'Göster: $name';
+  }
+
+  @override
+  String get homeRefresh => 'Yenile';
+
+  @override
+  String get errorServer =>
+      'Hava durumu servisi yanıt vermiyor. Lütfen daha sonra tekrar dene.';
+
+  @override
+  String get weatherErrorTitle => 'Hava durumu yüklenemedi';
+
+  @override
+  String get weatherLoading => 'Hava durumu yükleniyor…';
+
+  @override
+  String get weatherToday => 'Bugün';
+
+  @override
+  String weatherFeelsLike(String temperature) {
+    return 'Hissedilen $temperature';
+  }
+
+  @override
+  String weatherHighLow(String high, String low) {
+    return 'Y: $high  D: $low';
+  }
+
+  @override
+  String weatherHighLowSemantics(String high, String low) {
+    return 'En yüksek $high, en düşük $low';
+  }
+
+  @override
+  String weatherPrecipitationChance(String percent) {
+    return 'Yağış olasılığı $percent';
+  }
+
+  @override
+  String unitKmh(String value) {
+    return '$value km/sa';
+  }
+
+  @override
+  String unitMm(String value) {
+    return '$value mm';
+  }
+
+  @override
+  String get valueUnavailable => '–';
+
+  @override
+  String get windDirectionN => 'K';
+
+  @override
+  String get windDirectionNE => 'KD';
+
+  @override
+  String get windDirectionE => 'D';
+
+  @override
+  String get windDirectionSE => 'GD';
+
+  @override
+  String get windDirectionS => 'G';
+
+  @override
+  String get windDirectionSW => 'GB';
+
+  @override
+  String get windDirectionW => 'B';
+
+  @override
+  String get windDirectionNW => 'KB';
+
+  @override
+  String get conditionClear => 'Açık';
+
+  @override
+  String get conditionPartlyCloudy => 'Parçalı bulutlu';
+
+  @override
+  String get conditionCloudy => 'Bulutlu';
+
+  @override
+  String get conditionFog => 'Sisli';
+
+  @override
+  String get conditionDrizzle => 'Çiseleme';
+
+  @override
+  String get conditionRain => 'Yağmurlu';
+
+  @override
+  String get conditionFreezingRain => 'Dondurucu yağmur';
+
+  @override
+  String get conditionSnow => 'Karlı';
+
+  @override
+  String get conditionShowers => 'Sağanak yağış';
+
+  @override
+  String get conditionThunderstorm => 'Gök gürültülü fırtına';
+
+  @override
+  String get conditionUnknown => 'Bilinmiyor';
+
+  @override
+  String get detailWind => 'Rüzgar';
+
+  @override
+  String get detailHumidity => 'Nem';
+
+  @override
+  String get detailUv => 'UV indeksi';
+
+  @override
+  String get detailSunrise => 'Gün doğumu';
+
+  @override
+  String get detailSunset => 'Gün batımı';
+
+  @override
+  String get detailPrecipitation => 'Yağış';
+
+  @override
+  String get uvLow => 'Düşük';
+
+  @override
+  String get uvModerate => 'Orta';
+
+  @override
+  String get uvHigh => 'Yüksek';
+
+  @override
+  String get uvVeryHigh => 'Çok yüksek';
+
+  @override
+  String get uvExtreme => 'Aşırı';
+
+  @override
+  String get hourlyForecastTitle => 'Saatlik tahmin';
+
+  @override
+  String hourlyForecastSemantics(
+    int hours,
+    String low,
+    String high,
+    String precipitation,
+  ) {
+    return 'Önümüzdeki $hours saat: $low ile $high arası, yağış olasılığı en fazla $precipitation.';
+  }
+
+  @override
+  String get dailyForecastTitle => 'Günlük tahmin';
 }

@@ -3,8 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:weatherwise/core/error/app_failure.dart';
 import 'package:weatherwise/core/error/result.dart';
+import 'package:weatherwise/core/widgets/message_view.dart';
 import 'package:weatherwise/features/locations/presentation/locations_controller.dart';
-import 'package:weatherwise/features/locations/presentation/locations_message.dart';
 import 'package:weatherwise/features/locations/presentation/saved_locations_view.dart';
 import 'package:weatherwise/features/weather/domain/location.dart';
 import 'package:weatherwise/l10n/generated/app_localizations.dart';
@@ -42,7 +42,7 @@ class SavedLocationsPage extends ConsumerWidget {
                 onRemove: savedLocations.remove,
                 onSelect: select,
               ),
-              AsyncValue(hasError: true, isLoading: false) => LocationsMessage(
+              AsyncValue(hasError: true, isLoading: false) => MessageView(
                 icon: Icons.error_outline,
                 title: l10n.savedLocationsErrorTitle,
                 body: l10n.errorGeneric,

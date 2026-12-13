@@ -1,7 +1,7 @@
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:weatherwise/core/widgets/message_view.dart';
 import 'package:weatherwise/features/locations/presentation/location_subtitle.dart';
-import 'package:weatherwise/features/locations/presentation/locations_message.dart';
 import 'package:weatherwise/features/weather/domain/location.dart';
 import 'package:weatherwise/l10n/generated/app_localizations.dart';
 
@@ -35,7 +35,7 @@ class SavedLocationsView extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
 
     if (locations.isEmpty) {
-      return LocationsMessage(
+      return MessageView(
         icon: Icons.location_city,
         title: l10n.savedLocationsEmptyTitle,
         body: l10n.savedLocationsEmptyBody,

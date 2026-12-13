@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:weatherwise/core/error/app_failure.dart';
 import 'package:weatherwise/core/error/result.dart';
+import 'package:weatherwise/core/widgets/message_view.dart';
 import 'package:weatherwise/features/locations/presentation/location_subtitle.dart';
-import 'package:weatherwise/features/locations/presentation/locations_message.dart';
 import 'package:weatherwise/features/weather/domain/location.dart';
 import 'package:weatherwise/l10n/generated/app_localizations.dart';
 
@@ -143,7 +143,7 @@ class _CitySearchViewState extends State<CitySearchView> {
 
   Widget _buildBody(AppLocalizations l10n) {
     if (_query.isEmpty) {
-      return LocationsMessage(
+      return MessageView(
         icon: Icons.travel_explore,
         title: l10n.citySearchPrompt,
       );
@@ -154,7 +154,7 @@ class _CitySearchViewState extends State<CitySearchView> {
     return switch (_result) {
       // Unreachable: a non-empty query is either loading or has a result.
       null => const SizedBox.shrink(),
-      Failure(:final failure) => LocationsMessage(
+      Failure(:final failure) => MessageView(
         icon: failure is NetworkFailure ? Icons.wifi_off : Icons.error_outline,
         title: l10n.citySearchErrorTitle,
         body: failure is NetworkFailure ? l10n.errorNetwork : l10n.errorGeneric,
@@ -164,7 +164,7 @@ class _CitySearchViewState extends State<CitySearchView> {
           label: Text(l10n.retry),
         ),
       ),
-      Success(value: []) => LocationsMessage(
+      Success(value: []) => MessageView(
         icon: Icons.search_off,
         title: l10n.citySearchNoResults(_query),
       ),

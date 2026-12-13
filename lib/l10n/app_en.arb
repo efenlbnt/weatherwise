@@ -60,5 +60,134 @@
     }
   },
   "homeNoLocationTitle": "No location yet",
-  "homeNoLocationBody": "Add a city to see its weather."
+  "homeNoLocationBody": "Add a city to see its weather.",
+  "homeLocatingBody": "You can also add a city yourself.",
+  "homePageIndicator": "Location {current} of {total}",
+  "@homePageIndicator": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homePageIndicatorShow": "Show {name}",
+  "@homePageIndicatorShow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRefresh": "Refresh",
+  "errorServer": "The weather service isn't responding. Please try again later.",
+  "weatherErrorTitle": "Couldn't load the weather",
+  "weatherLoading": "Loading weather…",
+  "weatherToday": "Today",
+  "weatherFeelsLike": "Feels like {temperature}",
+  "@weatherFeelsLike": {
+    "placeholders": {
+      "temperature": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherHighLow": "H: {high}  L: {low}",
+  "@weatherHighLow": {
+    "placeholders": {
+      "high": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherHighLowSemantics": "High {high}, low {low}",
+  "@weatherHighLowSemantics": {
+    "placeholders": {
+      "high": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherPrecipitationChance": "{percent} chance of precipitation",
+  "@weatherPrecipitationChance": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "unitKmh": "{value} km/h",
+  "@unitKmh": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "unitMm": "{value} mm",
+  "@unitMm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "valueUnavailable": "–",
+  "windDirectionN": "N",
+  "windDirectionNE": "NE",
+  "windDirectionE": "E",
+  "windDirectionSE": "SE",
+  "windDirectionS": "S",
+  "windDirectionSW": "SW",
+  "windDirectionW": "W",
+  "windDirectionNW": "NW",
+  "conditionClear": "Clear",
+  "conditionPartlyCloudy": "Partly cloudy",
+  "conditionCloudy": "Cloudy",
+  "conditionFog": "Fog",
+  "conditionDrizzle": "Drizzle",
+  "conditionRain": "Rain",
+  "conditionFreezingRain": "Freezing rain",
+  "conditionSnow": "Snow",
+  "conditionShowers": "Showers",
+  "conditionThunderstorm": "Thunderstorm",
+  "conditionUnknown": "Unknown",
+  "detailWind": "Wind",
+  "detailHumidity": "Humidity",
+  "detailUv": "UV index",
+  "detailSunrise": "Sunrise",
+  "detailSunset": "Sunset",
+  "detailPrecipitation": "Precipitation",
+  "uvLow": "Low",
+  "uvModerate": "Moderate",
+  "uvHigh": "High",
+  "uvVeryHigh": "Very high",
+  "uvExtreme": "Extreme",
+  "hourlyForecastTitle": "Hourly forecast",
+  "hourlyForecastSemantics": "Next {hours} hours: between {low} and {high}, up to {precipitation} chance of precipitation.",
+  "@hourlyForecastSemantics": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      },
+      "precipitation": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyForecastTitle": "Daily forecast"
 }

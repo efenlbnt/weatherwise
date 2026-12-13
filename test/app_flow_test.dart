@@ -6,9 +6,11 @@ import 'package:weatherwise/core/error/app_failure.dart';
 import 'package:weatherwise/core/error/result.dart';
 import 'package:weatherwise/features/locations/data/locations_providers.dart';
 import 'package:weatherwise/features/weather/data/weather_providers.dart';
+import 'package:weatherwise/features/weather/presentation/widgets/current_conditions.dart';
 
 import 'helpers/fakes.dart';
 import 'helpers/locations.dart';
+import 'helpers/weather.dart';
 
 void main() {
   // Step 03 acceptance criterion: the app stays usable through city search
@@ -16,7 +18,10 @@ void main() {
   testWidgets('with the location permission denied, a city can be searched, '
       'added and shown', (tester) async {
     final saved = FakeSavedLocationsRepository();
-    final weather = FakeWeatherRepository(results: [istanbul, ankara]);
+    final weather = FakeWeatherRepository(
+      results: [istanbul, ankara],
+      onGetWeather: (location) => Success(weatherBundle(location: location)),
+    );
 
     await tester.pumpWidget(
       ProviderScope(
@@ -35,7 +40,6 @@ void main() {
     await tester.pumpAndSettle();
 
     // Home: no location to show, but no dead end either.
-    expect(find.text('WeatherWise'), findsOneWidget);
     expect(find.text('No location yet'), findsOneWidget);
 
     // Cities page: explains the missing position, list is empty.
@@ -68,5 +72,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('No location yet'), findsNothing);
     expect(find.text('Istanbul'), findsOneWidget);
+    // With its weather (3.5° in the fixture).
+    expect(weather.weatherRequests, contains(istanbul));
+    expect(
+      find.descendant(
+        of: find.byType(CurrentConditions),
+        matching: find.text('4°'),
+      ),
+      findsOneWidget,
+    );
   });
 }

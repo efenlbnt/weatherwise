@@ -13,3 +13,6 @@ Kapsam dışı ama ileride yapılabilecek fikirler.
 - Seçili konumu kalıcı sakla (yeniden açılışta hatırla)
 - Mevcut konum için ters geocoding (gerçek yer adı) ve zaman aşımında `getLastKnownPosition` yedeği
 - iOS `CFBundleLocalizations` (en, tr) ve yerelleştirilmiş konum izin açıklaması
+- Saatlik grafikte ekran okuyucu için saat saat değerler (şu an tek özet cümlesi)
+- Geniş ekranda iki sütunlu yükleme iskeleti; klavye ok tuşları / ok düğmeleriyle şehir değiştirme
+- Geç gelen GPS konumu ekrandaki şehri değiştirmesin (kullanıcı henüz seçim yapmadıysa ilk konuma atlıyor)

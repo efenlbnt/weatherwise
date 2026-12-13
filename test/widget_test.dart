@@ -4,12 +4,16 @@ import 'package:weatherwise/app/app.dart';
 import 'package:weatherwise/core/error/result.dart';
 import 'package:weatherwise/features/locations/data/locations_providers.dart';
 import 'package:weatherwise/features/weather/data/weather_providers.dart';
+import 'package:weatherwise/features/weather/presentation/home_page.dart';
+import 'package:weatherwise/features/weather/presentation/widgets/current_conditions.dart';
 
 import 'helpers/fakes.dart';
 import 'helpers/locations.dart';
+import 'helpers/weather.dart';
 
 void main() {
-  testWidgets('app starts and shows WeatherWise', (tester) async {
+  testWidgets('app starts on the home screen with the weather of the current '
+      'location', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
         // Fakes instead of the geolocator, shared_preferences and dio
@@ -21,13 +25,29 @@ void main() {
           savedLocationsRepositoryProvider.overrideWithValue(
             FakeSavedLocationsRepository(),
           ),
-          weatherRepositoryProvider.overrideWithValue(FakeWeatherRepository()),
+          weatherRepositoryProvider.overrideWithValue(
+            FakeWeatherRepository(
+              onGetWeather: (location) =>
+                  Success(weatherBundle(location: location)),
+            ),
+          ),
         ],
         child: const WeatherWiseApp(),
       ),
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('WeatherWise'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(HomePage), findsOneWidget);
+    expect(find.text('Current location'), findsOneWidget);
+    // 3.5° in the fixture.
+    expect(
+      find.descendant(
+        of: find.byType(CurrentConditions),
+        matching: find.text('4°'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.byTooltip('Cities'), findsOneWidget);
   });
 }

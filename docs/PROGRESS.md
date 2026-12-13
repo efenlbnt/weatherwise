@@ -7,7 +7,7 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 | 01 | Proje iskeleti ve CI | ✅ Tamamlandı | 2026-12-13 | Web + Android debug derlemesi doğrulandı; iOS derlemesi doğrulanmadı (CocoaPods yok) |
 | 02 | Veri katmanı (Open-Meteo) | ✅ Tamamlandı | 2026-12-13 | 97 test, hepsi ağsız; gerçek API ile uçtan uca doğrulandı |
 | 03 | Konum ve şehir yönetimi | ✅ Tamamlandı | 2026-12-13 | 190 test. Web'de arama/ekleme elle doğrulandı; izin VERİLMİŞ tarayıcı konumu ve gerçek cihaz denemesi doğrulanmadı |
-| 04 | Ana ekran: güncel, saatlik, 7 günlük | ⏳ Bekliyor | | |
+| 04 | Ana ekran: güncel, saatlik, 7 günlük | ✅ Tamamlandı | 2026-12-13 | 358 test. Web'de telefon + geniş ekran elle doğrulandı; ekran görüntüleri `docs/media/` (adım 07'de yenilenecek). Tablet boyutu yalnız widget testiyle doğrulandı |
 | 05 | Kıyafet öneri motoru | ⏳ Bekliyor | | |
 | 06 | Önbellek ve offline mod | ⏳ Bekliyor | | |
 | 07 | Dinamik arka planlar ve animasyonlar | ⏳ Bekliyor | | |
@@ -32,7 +32,13 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 - 2026-12-13 — Kayıtlı şehirler `shared_preferences` (`SharedPreferencesAsync`) ile tek JSON anahtarında. Okuma hatası fırlatılır (boş liste dönüp veriyi ezmemek için), bozuk veri `[]`. `savedLocationsProvider` otomatik retry yapmaz; mutasyonlar kalıcı yazılamazsa `false` döner ve kullanıcıya hata gösterilir.
 - 2026-12-13 — View widget'ları saf sunum bileşenidir (veri + callback); provider bağlantısı `*_page.dart` dosyalarında.
 - 2026-12-13 — Web'de izin reddi türleri ayırt edilemediği için "ayarları aç" yok; denied/deniedForever tek mesaj + "tekrar dene". Android'de yalnız `ACCESS_COARSE_LOCATION`.
+- 2026-12-13 — Adım 04 yeniden gruplandı: sunum widget'ları + `weatherProvider` önce, sayfa bağlantısı + testler sonra (iki UI görevi aynı ARB dosyalarına yazdığı için tek ajana verildi).
+- 2026-12-13 — `weatherProvider(location)`: otomatik retry kapalı; başarılı veya başarısız yüklemeden 30 dk sonra kendini yeniler; başarısız yenilemede önceki veri korunur (UI `hasValue`'ya göre dallanır). `refresh()` `AppFailure?` döndürür; yalnız en son isteğin cevabı state'e yazılır.
+- 2026-12-13 — Tüm sıcaklık/rüzgar/yüzde/saat metinleri `widgets/weather_formatters.dart`'ta üretilir (adım 08 birim ayarı buraya bağlanacak). Koşul ikonları şimdilik Material ikon (`conditionIcon`), adım 07'de değişecek.
+- 2026-12-13 — Saatlik bölümde sıcaklık eğrisi fl_chart `LineChart`; yağış barları sütun hizası için düz widget. İskelet shimmer paketi yerine opaklık nabzı (bağımlılık eklememek için).
+- 2026-12-13 — `material_ui` kendi `GlobalMaterialLocalizations.delegates`'ini ister (gen-l10n'in ürettiği liste tr'de hata verir); `app.dart` ve test yardımcıları buna göre. Fare ile sürükleme uygulama genelinde açık; web için tıklanabilir sayfa noktaları ve AppBar'da "Yenile" düğmesi var.
+- 2026-12-13 — Ortak boş/hata mesajı widget'ı `lib/core/widgets/message_view.dart` (`MessageView`).
 
 ## Son oturum
 <!-- Şef: her oturum sonunda 2-3 satırlık özet ve sıradaki adımı yaz -->
-2026-12-13 — Flutter SDK kuruldu, Adım 01 tamamlandı (iskelet, tema, CI, README taslağı, LICENSE). Adım 02 tamamlandı (domain modelleri, Open-Meteo istemcisi, repository, testler). Adım 03 tamamlandı (konum servisi, kayıtlı şehirler, arama ve şehir yönetimi ekranları, provider'lar). Sıradaki: Adım 04 — Ana ekran. Kullanıcıdan beklenen: konum iznini gerçek cihazda ve izin verilmiş tarayıcıda bir kez denemek.
+2026-12-13 — Flutter SDK kuruldu, Adım 01 tamamlandı (iskelet, tema, CI, README taslağı, LICENSE). Adım 02 tamamlandı (domain modelleri, Open-Meteo istemcisi, repository, testler). Adım 03 tamamlandı (konum servisi, kayıtlı şehirler, arama ve şehir yönetimi ekranları, provider'lar). Adım 04 tamamlandı (ana ekran: güncel durum, saatlik grafik, 7 günlük liste, detay kartları, şehirler arası kaydırma, yenileme). Sıradaki: Adım 05 — Kıyafet öneri motoru. Kullanıcıdan beklenen: konum iznini gerçek cihazda ve izin verilmiş tarayıcıda bir kez denemek.

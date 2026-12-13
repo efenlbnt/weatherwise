@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Centered icon + text block for the hint, empty and error states.
-class LocationsMessage extends StatelessWidget {
+/// Centered icon + text block for hint, empty and error states.
+class MessageView extends StatelessWidget {
   const new({
     required this.icon,
     required this.title,
