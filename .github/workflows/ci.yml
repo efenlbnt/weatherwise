@@ -41,8 +41,10 @@ jobs:
       - name: Analyze
         run: flutter analyze
 
+      # Golden files are rendered on macOS; rasterisation differs by a few
+      # anti-aliased pixels on Linux, so they are verified locally instead.
       - name: Test
-        run: flutter test
+        run: flutter test --exclude-tags golden
 
       - name: Build web
         run: flutter build web
