@@ -26,3 +26,6 @@ Kapsam dışı ama ileride yapılabilecek fikirler.
 - Şehirler arası kaydırmada tema da yumuşak geçsin (şu an yeni sayfanın metni kısa süre eski arka planın üstünde)
 - Arka plan performansı: profil modunda ölçüm (önce sis/kapalı hava); yağmur/kar painter'larında kare başına `Color` tahsisini kaldır
 - Demo GIF (`docs/media/`)
+- Ana ekran arka planı: sayfa görünür/odakta değilken yüklenince ilk yeniden çizime kadar gelmiyor — kök nedeni bul (Riverpod aboneliğinin duraklaması olası)
+- `outfit_controller.dart`'taki `_chosen` kalıbını ayarlardaki `_loading` kalıbıyla eşitle
+- Ayarlar ekranındaki bağlantıları tıklanabilir yap (`url_launcher`)

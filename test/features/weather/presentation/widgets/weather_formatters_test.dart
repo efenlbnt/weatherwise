@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:weatherwise/features/settings/domain/app_settings.dart';
 import 'package:weatherwise/features/weather/domain/weather_condition.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/weather_formatters.dart';
 import 'package:weatherwise/l10n/generated/app_localizations.dart';
@@ -28,6 +29,82 @@ void main() {
       expect(formatTemperature(-0.4), '0°');
       expect(formatTemperature(-0), '0°');
       expect(formatTemperature(0.4), '0°');
+    });
+  });
+
+  test('formatTemperature converts to Fahrenheit without a unit letter', () {
+    expect(formatTemperature(21, unit: TemperatureUnit.fahrenheit), '70°');
+    expect(formatTemperature(-40, unit: TemperatureUnit.fahrenheit), '-40°');
+  });
+
+  test('formatWindSpeed converts to mph', () {
+    expect(formatWindSpeed(en, 12, unit: WindSpeedUnit.mph), '7 mph');
+    expect(formatWindSpeed(tr, 12, unit: WindSpeedUnit.mph), '7 mil/sa');
+  });
+
+  group('formatTemperature in Fahrenheit', () {
+    String f(double celsius) =>
+        formatTemperature(celsius, unit: TemperatureUnit.fahrenheit);
+
+    test('rounds the converted value, not the Celsius one', () {
+      // 20.3 °C = 68.54 °F.
+      expect(f(20.3), '69°');
+      // 20.2 °C = 68.36 °F.
+      expect(f(20.2), '68°');
+      // 21.5 °C = 70.7 °F while 21.5 rounds to 22 in Celsius.
+      expect(f(21.5), '71°');
+    });
+
+    test('rounds at the half degree of the converted value', () {
+      // -17.5 °C = 0.5 °F exactly.
+      expect(f(-17.5), '1°');
+      // -17.6 °C = 0.32 °F.
+      expect(f(-17.6), '0°');
+    });
+
+    test('never prints a negative zero', () {
+      // -17.9 °C = -0.22 °F, which rounds to negative zero.
+      expect(f(-17.9), '0°');
+      expect(f(0), '32°');
+      expect(f(-17.7777777), '0°');
+    });
+
+    test('keeps the sign of values below zero', () {
+      // -30 °C = -22 °F.
+      expect(f(-30), '-22°');
+      // -40.3 °C = -40.54 °F.
+      expect(f(-40.3), '-41°');
+      expect(f(-10), '14°');
+    });
+
+    test('Celsius is unchanged', () {
+      expect(formatTemperature(20.3), '20°');
+      expect(formatTemperature(-3.5), '-4°');
+    });
+  });
+
+  group('formatWindSpeed in mph', () {
+    String mph(AppLocalizations l10n, double kmh) =>
+        formatWindSpeed(l10n, kmh, unit: WindSpeedUnit.mph);
+
+    test('rounds the converted value', () {
+      // 12.9 km/h = 8.02 mph.
+      expect(mph(en, 12.9), '8 mph');
+      // 16 km/h = 9.94 mph.
+      expect(mph(en, 16), '10 mph');
+      expect(mph(tr, 16), '10 mil/sa');
+    });
+
+    test('calm air is zero', () {
+      expect(mph(en, 0), '0 mph');
+      // 0.8 km/h = 0.497 mph, 0.81 km/h = 0.503 mph.
+      expect(mph(en, 0.8), '0 mph');
+      expect(mph(en, 0.81), '1 mph');
+    });
+
+    test('the default unit is still km/h', () {
+      expect(formatWindSpeed(en, 12), '12 km/h');
+      expect(formatWindSpeed(tr, 12), '12 km/sa');
     });
   });
 

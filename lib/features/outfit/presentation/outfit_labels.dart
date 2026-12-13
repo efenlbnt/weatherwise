@@ -2,6 +2,7 @@ import 'package:weatherwise/features/outfit/domain/outfit_input.dart';
 import 'package:weatherwise/features/outfit/domain/outfit_item.dart';
 import 'package:weatherwise/features/outfit/domain/outfit_reason.dart';
 import 'package:weatherwise/features/outfit/domain/thermal_sensitivity.dart';
+import 'package:weatherwise/features/settings/domain/app_settings.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/weather_formatters.dart';
 import 'package:weatherwise/l10n/generated/app_localizations.dart';
 
@@ -55,14 +56,20 @@ String outfitItemLabel(AppLocalizations l10n, OutfitItem item) =>
 /// The sentence for [reason], with the values of [input] it is based on.
 ///
 /// [precipitationTime] is when rain or snow is most likely; without it the
-/// sentence speaks of the whole day.
+/// sentence speaks of the whole day. Values of [input] are shown in the given
+/// units.
 String outfitReasonLabel(
   AppLocalizations l10n,
   OutfitReason reason, {
   required OutfitInput input,
   DateTime? precipitationTime,
+  TemperatureUnit temperatureUnit = TemperatureUnit.celsius,
+  WindSpeedUnit windSpeedUnit = WindSpeedUnit.kmh,
 }) {
-  final feelsLike = formatTemperature(input.apparentTemperature);
+  final feelsLike = formatTemperature(
+    input.apparentTemperature,
+    unit: temperatureUnit,
+  );
   final chance = formatPercent(l10n, input.precipitationProbability);
   final time = precipitationTime == null
       ? null
@@ -79,11 +86,13 @@ String outfitReasonLabel(
           : l10n.outfitReasonRainAt(chance, time),
     .freezing => l10n.outfitReasonFreezing(feelsLike),
     .hot => l10n.outfitReasonHot(feelsLike),
-    .windy => l10n.outfitReasonWindy(formatWindSpeed(l10n, input.windSpeed)),
+    .windy => l10n.outfitReasonWindy(
+      formatWindSpeed(l10n, input.windSpeed, unit: windSpeedUnit),
+    ),
     .highUv => l10n.outfitReasonHighUv(formatUvIndex(l10n, input.uvIndex)),
     .bigTemperatureSwing => l10n.outfitReasonBigTemperatureSwing(
-      formatTemperature(input.temperatureMin),
-      formatTemperature(input.temperatureMax),
+      formatTemperature(input.temperatureMin, unit: temperatureUnit),
+      formatTemperature(input.temperatureMax, unit: temperatureUnit),
     ),
     .cold => l10n.outfitReasonCold(feelsLike),
     .cool => l10n.outfitReasonCool(feelsLike),

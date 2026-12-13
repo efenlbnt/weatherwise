@@ -332,6 +332,12 @@ abstract class AppLocalizations {
   /// **'{value} km/h'**
   String unitKmh(String value);
 
+  /// No description provided for @unitMph.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} mph'**
+  String unitMph(String value);
+
   /// No description provided for @unitMm.
   ///
   /// In en, this message translates to:
@@ -858,6 +864,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{lastUpdated} · offline'**
   String lastUpdatedOffline(String lastUpdated);
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsSectionUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Units'**
+  String get settingsSectionUnits;
+
+  /// No description provided for @settingsTemperatureUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature'**
+  String get settingsTemperatureUnit;
+
+  /// No description provided for @settingsUnitCelsius.
+  ///
+  /// In en, this message translates to:
+  /// **'Celsius (°C)'**
+  String get settingsUnitCelsius;
+
+  /// No description provided for @settingsUnitFahrenheit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fahrenheit (°F)'**
+  String get settingsUnitFahrenheit;
+
+  /// No description provided for @settingsWindSpeedUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind speed'**
+  String get settingsWindSpeedUnit;
+
+  /// No description provided for @settingsUnitKmh.
+  ///
+  /// In en, this message translates to:
+  /// **'Kilometers per hour (km/h)'**
+  String get settingsUnitKmh;
+
+  /// No description provided for @settingsUnitMph.
+  ///
+  /// In en, this message translates to:
+  /// **'Miles per hour (mph)'**
+  String get settingsUnitMph;
+
+  /// No description provided for @settingsSectionAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsSectionAppearance;
+
+  /// No description provided for @settingsThemeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsThemeTitle;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsSectionLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsSectionLanguage;
+
+  /// No description provided for @settingsLanguageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System language'**
+  String get settingsLanguageSystem;
+
+  /// No description provided for @settingsLanguageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get settingsLanguageEnglish;
+
+  /// No description provided for @settingsLanguageTurkish.
+  ///
+  /// In en, this message translates to:
+  /// **'Türkçe'**
+  String get settingsLanguageTurkish;
+
+  /// No description provided for @settingsSectionOutfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Outfit suggestion'**
+  String get settingsSectionOutfit;
+
+  /// No description provided for @settingsOutfitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shifts the suggestion towards warmer or lighter clothes.'**
+  String get settingsOutfitHint;
+
+  /// No description provided for @settingsSectionAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsSectionAbout;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String settingsVersion(String version);
+
+  /// No description provided for @settingsSourceCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get settingsSourceCode;
+
+  /// No description provided for @settingsDataSourceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather data'**
+  String get settingsDataSourceTitle;
+
+  /// No description provided for @settingsDataSourceAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather data by Open-Meteo.com'**
+  String get settingsDataSourceAttribution;
+
+  /// No description provided for @settingsDataSourceLicense.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-Meteo data is licensed under CC BY 4.0.'**
+  String get settingsDataSourceLicense;
 }
 
 class _AppLocalizationsDelegate

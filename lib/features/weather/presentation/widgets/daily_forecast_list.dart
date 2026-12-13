@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:weatherwise/features/settings/presentation/units_scope.dart';
 import 'package:weatherwise/features/weather/domain/daily_forecast.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/daily_range.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/weather_formatters.dart';
@@ -74,8 +75,9 @@ class _DailyRow extends StatelessWidget {
 
     final dayName = formatDayName(l10n, day.date, isToday: isToday);
     final condition = conditionLabel(l10n, day.condition);
-    final high = formatTemperature(day.temperatureMax);
-    final low = formatTemperature(day.temperatureMin);
+    final unit = UnitsScope.of(context).temperature;
+    final high = formatTemperature(day.temperatureMax, unit: unit);
+    final low = formatTemperature(day.temperatureMin, unit: unit);
     final chance = day.precipitationProbabilityMax;
     final fractions = dailyRangeFractions(
       min: day.temperatureMin,

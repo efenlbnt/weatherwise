@@ -154,6 +154,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String unitMph(String value) {
+    return '$value mil/sa';
+  }
+
+  @override
   String unitMm(String value) {
     return '$value mm';
   }
@@ -476,4 +481,84 @@ class AppLocalizationsTr extends AppLocalizations {
   String lastUpdatedOffline(String lastUpdated) {
     return '$lastUpdated · çevrimdışı';
   }
+
+  @override
+  String get settingsTitle => 'Ayarlar';
+
+  @override
+  String get settingsSectionUnits => 'Birimler';
+
+  @override
+  String get settingsTemperatureUnit => 'Sıcaklık';
+
+  @override
+  String get settingsUnitCelsius => 'Santigrat (°C)';
+
+  @override
+  String get settingsUnitFahrenheit => 'Fahrenheit (°F)';
+
+  @override
+  String get settingsWindSpeedUnit => 'Rüzgar hızı';
+
+  @override
+  String get settingsUnitKmh => 'Kilometre/saat (km/sa)';
+
+  @override
+  String get settingsUnitMph => 'Mil/saat (mil/sa)';
+
+  @override
+  String get settingsSectionAppearance => 'Görünüm';
+
+  @override
+  String get settingsThemeTitle => 'Tema';
+
+  @override
+  String get settingsThemeSystem => 'Sistem';
+
+  @override
+  String get settingsThemeLight => 'Açık';
+
+  @override
+  String get settingsThemeDark => 'Koyu';
+
+  @override
+  String get settingsSectionLanguage => 'Dil';
+
+  @override
+  String get settingsLanguageSystem => 'Sistem dili';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get settingsLanguageTurkish => 'Türkçe';
+
+  @override
+  String get settingsSectionOutfit => 'Kıyafet önerisi';
+
+  @override
+  String get settingsOutfitHint =>
+      'Öneriyi daha sıcak ya da daha hafif kıyafetlere doğru kaydırır.';
+
+  @override
+  String get settingsSectionAbout => 'Hakkında';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Sürüm $version';
+  }
+
+  @override
+  String get settingsSourceCode => 'Kaynak kod';
+
+  @override
+  String get settingsDataSourceTitle => 'Hava durumu verisi';
+
+  @override
+  String get settingsDataSourceAttribution =>
+      'Hava durumu verileri Open-Meteo.com tarafından sağlanır';
+
+  @override
+  String get settingsDataSourceLicense =>
+      'Open-Meteo verileri CC BY 4.0 lisansıyla sunulur.';
 }

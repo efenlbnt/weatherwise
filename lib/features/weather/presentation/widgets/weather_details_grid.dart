@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:weatherwise/features/settings/presentation/units_scope.dart';
 import 'package:weatherwise/features/weather/domain/weather_bundle.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/weather_formatters.dart';
 import 'package:weatherwise/l10n/generated/app_localizations.dart';
@@ -20,12 +21,13 @@ class WeatherDetailsGrid extends StatelessWidget {
     final current = bundle.current;
     final today = bundle.daily.firstOrNull;
     final uvIndex = current.uvIndex;
+    final windUnit = UnitsScope.of(context).windSpeed;
 
     final cards = [
       _DetailCard(
         icon: Icons.air,
         label: l10n.detailWind,
-        value: formatWindSpeed(l10n, current.windSpeed),
+        value: formatWindSpeed(l10n, current.windSpeed, unit: windUnit),
         caption: windDirectionLabel(l10n, current.windDirection),
       ),
       _DetailCard(

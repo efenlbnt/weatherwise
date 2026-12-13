@@ -1,24 +1,38 @@
 import 'package:intl/intl.dart';
+import 'package:weatherwise/features/settings/domain/app_settings.dart';
+import 'package:weatherwise/features/settings/domain/unit_conversion.dart';
 import 'package:weatherwise/features/weather/domain/weather_condition.dart';
 import 'package:weatherwise/l10n/generated/app_localizations.dart';
 
 // Single place where weather values become text and icons. Domain values are
-// always °C and km/h; the unit setting of step 08 plugs in here.
+// always °C and km/h; they are converted only here, to the units the user chose.
 //
 // Times are wall-clock values at the location (UTC-flagged): they are
 // formatted as they are, never converted with `toLocal()`.
 
-/// `21°`.
-String formatTemperature(double celsius) {
-  final rounded = celsius.round();
+/// `21°`; the unit is not spelled out, `70°` in Fahrenheit.
+String formatTemperature(
+  double celsius, {
+  TemperatureUnit unit = TemperatureUnit.celsius,
+}) {
+  final rounded = switch (unit) {
+    .celsius => celsius,
+    .fahrenheit => celsiusToFahrenheit(celsius),
+  }.round();
   // On the web a value just below zero rounds to negative zero, which
   // prints as `-0.0`.
   return '${rounded == 0 ? 0 : rounded}°';
 }
 
-/// `12 km/h`.
-String formatWindSpeed(AppLocalizations l10n, double kmh) =>
-    l10n.unitKmh(kmh.round().toString());
+/// `12 km/h` or `7 mph`.
+String formatWindSpeed(
+  AppLocalizations l10n,
+  double kmh, {
+  WindSpeedUnit unit = WindSpeedUnit.kmh,
+}) => switch (unit) {
+  .kmh => l10n.unitKmh(kmh.round().toString()),
+  .mph => l10n.unitMph(kmhToMph(kmh).round().toString()),
+};
 
 /// `45%` (`%45` in Turkish).
 String formatPercent(AppLocalizations l10n, int percent) =>

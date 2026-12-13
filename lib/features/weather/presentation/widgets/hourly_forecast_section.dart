@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:weatherwise/features/settings/presentation/units_scope.dart';
 import 'package:weatherwise/features/weather/domain/hourly_forecast.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/hourly_chart_data.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/weather_formatters.dart';
@@ -28,6 +29,7 @@ class HourlyForecastSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final range = temperatureAxisRange(hours);
     final temperatures = hours.map((hour) => hour.temperature);
+    final unit = UnitsScope.of(context).temperature;
     // Labels grow with the text size, so the columns do too (up to a point;
     // beyond it the labels shrink to fit).
     final textScale = (MediaQuery.textScalerOf(context).scale(10) / 10).clamp(
@@ -61,8 +63,8 @@ class HourlyForecastSection extends StatelessWidget {
               container: true,
               label: l10n.hourlyForecastSemantics(
                 hours.length,
-                formatTemperature(temperatures.reduce(math.min)),
-                formatTemperature(temperatures.reduce(math.max)),
+                formatTemperature(temperatures.reduce(math.min), unit: unit),
+                formatTemperature(temperatures.reduce(math.max), unit: unit),
                 formatPercent(
                   l10n,
                   hours
@@ -182,6 +184,7 @@ class _TemperatureChart extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final color = theme.colorScheme.primary;
+    final unit = UnitsScope.of(context).temperature;
     // Room above the chart for the label of the warmest hour.
     final labelHeight = 20 * textScale;
 
@@ -245,7 +248,7 @@ class _TemperatureChart extends StatelessWidget {
                   _chartHeight * temperatureFraction(hour.temperature, range) +
                   _labelGap,
               child: _SlotText(
-                formatTemperature(hour.temperature),
+                formatTemperature(hour.temperature, unit: unit),
                 style: theme.textTheme.labelLarge,
               ),
             ),

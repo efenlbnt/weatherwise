@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:weatherwise/features/settings/presentation/units_scope.dart';
 import 'package:weatherwise/features/weather/domain/weather_bundle.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/weather_formatters.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/weather_icon.dart';
@@ -20,6 +21,7 @@ class CurrentConditions extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context);
     final current = bundle.current;
+    final unit = UnitsScope.of(context).temperature;
     final today = bundle.daily.firstOrNull;
 
     return Column(
@@ -38,7 +40,7 @@ class CurrentConditions extends StatelessWidget {
         FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
-            formatTemperature(current.temperature),
+            formatTemperature(current.temperature, unit: unit),
             style: textTheme.displayLarge,
             maxLines: 1,
           ),
@@ -68,7 +70,9 @@ class CurrentConditions extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          l10n.weatherFeelsLike(formatTemperature(current.apparentTemperature)),
+          l10n.weatherFeelsLike(
+            formatTemperature(current.apparentTemperature, unit: unit),
+          ),
           style: textTheme.bodyLarge?.copyWith(
             color: colorScheme.onSurfaceVariant,
           ),
@@ -77,12 +81,12 @@ class CurrentConditions extends StatelessWidget {
         if (today != null)
           Text(
             l10n.weatherHighLow(
-              formatTemperature(today.temperatureMax),
-              formatTemperature(today.temperatureMin),
+              formatTemperature(today.temperatureMax, unit: unit),
+              formatTemperature(today.temperatureMin, unit: unit),
             ),
             semanticsLabel: l10n.weatherHighLowSemantics(
-              formatTemperature(today.temperatureMax),
-              formatTemperature(today.temperatureMin),
+              formatTemperature(today.temperatureMax, unit: unit),
+              formatTemperature(today.temperatureMin, unit: unit),
             ),
             style: textTheme.bodyLarge?.copyWith(
               color: colorScheme.onSurfaceVariant,

@@ -132,6 +132,14 @@
       }
     }
   },
+  "unitMph": "{value} mph",
+  "@unitMph": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "unitMm": "{value} mm",
   "@unitMm": {
     "placeholders": {
@@ -369,5 +377,37 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsTitle": "Settings",
+  "settingsSectionUnits": "Units",
+  "settingsTemperatureUnit": "Temperature",
+  "settingsUnitCelsius": "Celsius (°C)",
+  "settingsUnitFahrenheit": "Fahrenheit (°F)",
+  "settingsWindSpeedUnit": "Wind speed",
+  "settingsUnitKmh": "Kilometers per hour (km/h)",
+  "settingsUnitMph": "Miles per hour (mph)",
+  "settingsSectionAppearance": "Appearance",
+  "settingsThemeTitle": "Theme",
+  "settingsThemeSystem": "System",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsSectionLanguage": "Language",
+  "settingsLanguageSystem": "System language",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguageTurkish": "Türkçe",
+  "settingsSectionOutfit": "Outfit suggestion",
+  "settingsOutfitHint": "Shifts the suggestion towards warmer or lighter clothes.",
+  "settingsSectionAbout": "About",
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSourceCode": "Source code",
+  "settingsDataSourceTitle": "Weather data",
+  "settingsDataSourceAttribution": "Weather data by Open-Meteo.com",
+  "settingsDataSourceLicense": "Open-Meteo data is licensed under CC BY 4.0."
 }

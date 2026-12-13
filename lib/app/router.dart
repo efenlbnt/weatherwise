@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:weatherwise/features/locations/presentation/city_search_page.dart';
 import 'package:weatherwise/features/locations/presentation/saved_locations_page.dart';
+import 'package:weatherwise/features/settings/presentation/settings_page.dart';
 import 'package:weatherwise/features/weather/presentation/home_page.dart';
 
 part 'router.g.dart';
@@ -23,6 +24,10 @@ GoRouter router(Ref ref) {
                 builder: (context, state) => const CitySearchPage(),
               ),
             ],
+          ),
+          GoRoute(
+            path: 'settings',
+            builder: (context, state) => const SettingsPage(),
           ),
         ],
       ),

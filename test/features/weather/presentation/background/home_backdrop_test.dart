@@ -6,6 +6,7 @@ import 'package:weatherwise/core/error/app_failure.dart';
 import 'package:weatherwise/core/error/result.dart';
 import 'package:weatherwise/features/locations/data/locations_providers.dart';
 import 'package:weatherwise/features/outfit/data/outfit_providers.dart';
+import 'package:weatherwise/features/settings/data/settings_providers.dart';
 import 'package:weatherwise/features/weather/data/weather_providers.dart';
 import 'package:weatherwise/features/weather/domain/weather_condition.dart';
 import 'package:weatherwise/features/weather/presentation/background/weather_background.dart';
@@ -44,6 +45,9 @@ void main() {
           ),
           sensitivityRepositoryProvider.overrideWithValue(
             FakeSensitivityRepository(),
+          ),
+          settingsRepositoryProvider.overrideWithValue(
+            FakeSettingsRepository(),
           ),
           weatherRepositoryProvider.overrideWithValue(
             FakeWeatherRepository(onGetWeather: (_) => Success(forecast)),
@@ -103,6 +107,9 @@ void main() {
           ),
           sensitivityRepositoryProvider.overrideWithValue(
             FakeSensitivityRepository(),
+          ),
+          settingsRepositoryProvider.overrideWithValue(
+            FakeSettingsRepository(),
           ),
           weatherRepositoryProvider.overrideWithValue(FakeWeatherRepository()),
         ],

@@ -10,6 +10,8 @@ import 'package:weatherwise/features/locations/data/locations_providers.dart';
 import 'package:weatherwise/features/locations/domain/location_service.dart';
 import 'package:weatherwise/features/locations/presentation/locations_controller.dart';
 import 'package:weatherwise/features/outfit/data/outfit_providers.dart';
+import 'package:weatherwise/features/settings/data/settings_providers.dart';
+import 'package:weatherwise/features/settings/presentation/settings_page.dart';
 import 'package:weatherwise/features/weather/data/weather_providers.dart';
 import 'package:weatherwise/features/weather/domain/location.dart';
 import 'package:weatherwise/features/weather/domain/weather_bundle.dart';
@@ -74,6 +76,9 @@ void main() {
           ),
           sensitivityRepositoryProvider.overrideWithValue(
             FakeSensitivityRepository(),
+          ),
+          settingsRepositoryProvider.overrideWithValue(
+            FakeSettingsRepository(),
           ),
           weatherRepositoryProvider.overrideWithValue(weather),
         ],
@@ -309,6 +314,19 @@ void main() {
       expect(find.text('Finding your location…'), findsNothing);
       expect(find.text('Istanbul'), findsOneWidget);
       expect(find.text('21°'), findsOneWidget);
+    });
+  });
+
+  group('settings action', () {
+    testWidgets('opens the settings, also without a location', (tester) async {
+      await pumpHome(tester, weather: FakeWeatherRepository());
+      await tester.pumpAndSettle();
+      expect(find.text('No location yet'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Settings'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SettingsPage), findsOneWidget);
     });
   });
 

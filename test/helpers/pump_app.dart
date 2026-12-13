@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:weatherwise/features/outfit/data/outfit_providers.dart';
 import 'package:weatherwise/features/outfit/domain/sensitivity_repository.dart';
+import 'package:weatherwise/features/settings/data/settings_providers.dart';
 import 'package:weatherwise/l10n/generated/app_localizations.dart';
 
 import 'fakes.dart';
@@ -24,6 +25,7 @@ extension PumpApp on WidgetTester {
         sensitivityRepositoryProvider.overrideWithValue(
           sensitivityRepository ?? FakeSensitivityRepository(),
         ),
+        settingsRepositoryProvider.overrideWithValue(FakeSettingsRepository()),
       ],
       child: MaterialApp(
         // Same delegates as the app: material_ui ships its own Material

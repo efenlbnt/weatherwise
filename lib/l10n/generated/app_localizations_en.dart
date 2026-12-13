@@ -155,6 +155,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String unitMph(String value) {
+    return '$value mph';
+  }
+
+  @override
   String unitMm(String value) {
     return '$value mm';
   }
@@ -477,4 +482,83 @@ class AppLocalizationsEn extends AppLocalizations {
   String lastUpdatedOffline(String lastUpdated) {
     return '$lastUpdated · offline';
   }
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsSectionUnits => 'Units';
+
+  @override
+  String get settingsTemperatureUnit => 'Temperature';
+
+  @override
+  String get settingsUnitCelsius => 'Celsius (°C)';
+
+  @override
+  String get settingsUnitFahrenheit => 'Fahrenheit (°F)';
+
+  @override
+  String get settingsWindSpeedUnit => 'Wind speed';
+
+  @override
+  String get settingsUnitKmh => 'Kilometers per hour (km/h)';
+
+  @override
+  String get settingsUnitMph => 'Miles per hour (mph)';
+
+  @override
+  String get settingsSectionAppearance => 'Appearance';
+
+  @override
+  String get settingsThemeTitle => 'Theme';
+
+  @override
+  String get settingsThemeSystem => 'System';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsSectionLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSystem => 'System language';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get settingsLanguageTurkish => 'Türkçe';
+
+  @override
+  String get settingsSectionOutfit => 'Outfit suggestion';
+
+  @override
+  String get settingsOutfitHint =>
+      'Shifts the suggestion towards warmer or lighter clothes.';
+
+  @override
+  String get settingsSectionAbout => 'About';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get settingsSourceCode => 'Source code';
+
+  @override
+  String get settingsDataSourceTitle => 'Weather data';
+
+  @override
+  String get settingsDataSourceAttribution => 'Weather data by Open-Meteo.com';
+
+  @override
+  String get settingsDataSourceLicense =>
+      'Open-Meteo data is licensed under CC BY 4.0.';
 }

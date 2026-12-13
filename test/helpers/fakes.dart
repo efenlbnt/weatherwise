@@ -5,6 +5,8 @@ import 'package:weatherwise/features/locations/domain/location_service.dart';
 import 'package:weatherwise/features/locations/domain/saved_locations_repository.dart';
 import 'package:weatherwise/features/outfit/domain/sensitivity_repository.dart';
 import 'package:weatherwise/features/outfit/domain/thermal_sensitivity.dart';
+import 'package:weatherwise/features/settings/domain/app_settings.dart';
+import 'package:weatherwise/features/settings/domain/settings_repository.dart';
 import 'package:weatherwise/features/weather/domain/location.dart';
 import 'package:weatherwise/features/weather/domain/weather_bundle.dart';
 import 'package:weatherwise/features/weather/domain/weather_cache.dart';
@@ -135,5 +137,32 @@ class FakeWeatherCache implements WeatherCache {
   @override
   Future<void> write(WeatherBundle bundle) async {
     stored[bundle.location.id] = bundle;
+  }
+}
+
+/// Keeps the settings in memory and records every [save].
+class FakeSettingsRepository implements SettingsRepository {
+  new([this.stored = const AppSettings()]);
+
+  AppSettings stored;
+  final List<AppSettings> saves = [];
+
+  /// When set, [save] throws it instead of storing.
+  Exception? saveError;
+
+  /// When set, [load] throws it.
+  Exception? loadError;
+
+  @override
+  Future<AppSettings> load() async {
+    if (loadError case final error?) throw error;
+    return stored;
+  }
+
+  @override
+  Future<void> save(AppSettings settings) async {
+    saves.add(settings);
+    if (saveError case final error?) throw error;
+    stored = settings;
   }
 }

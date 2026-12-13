@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:weatherwise/app/router.dart';
 import 'package:weatherwise/core/theme/app_theme.dart';
+import 'package:weatherwise/features/settings/presentation/settings_controller.dart';
+import 'package:weatherwise/features/settings/presentation/units_scope.dart';
 import 'package:weatherwise/l10n/generated/app_localizations.dart';
 
 class WeatherWiseApp extends ConsumerWidget {
@@ -11,6 +13,7 @@ class WeatherWiseApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final settings = ref.watch(settingsProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       // material_ui ships its own Material/Cupertino localizations; the
@@ -24,6 +27,19 @@ class WeatherWiseApp extends ConsumerWidget {
         dragDevices: PointerDeviceKind.values.toSet(),
       ),
       supportedLocales: AppLocalizations.supportedLocales,
+      locale: settings.languageCode == null
+          ? null
+          : Locale(settings.languageCode!),
+      builder: (context, child) => UnitsScope(
+        temperatureUnit: settings.temperatureUnit,
+        windSpeedUnit: settings.windSpeedUnit,
+        child: child!,
+      ),
+      themeMode: switch (settings.themeMode) {
+        .system => ThemeMode.system,
+        .light => ThemeMode.light,
+        .dark => ThemeMode.dark,
+      },
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       routerConfig: ref.watch(routerProvider),

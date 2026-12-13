@@ -7,6 +7,7 @@ import 'package:weatherwise/features/outfit/domain/thermal_sensitivity.dart';
 import 'package:weatherwise/features/outfit/presentation/outfit_controller.dart';
 import 'package:weatherwise/features/outfit/presentation/outfit_item_badge.dart';
 import 'package:weatherwise/features/outfit/presentation/outfit_labels.dart';
+import 'package:weatherwise/features/settings/presentation/units_scope.dart';
 import 'package:weatherwise/features/weather/domain/weather_bundle.dart';
 import 'package:weatherwise/l10n/generated/app_localizations.dart';
 
@@ -40,6 +41,7 @@ class OutfitDetailsSheet extends ConsumerWidget {
     final input = outfitInputFrom(bundle, sensitivity);
     final outfit = recommendOutfit(input);
     final precipitationTime = peakPrecipitationTime(bundle);
+    final units = UnitsScope.of(context);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
@@ -86,6 +88,8 @@ class OutfitDetailsSheet extends ConsumerWidget {
                         reason,
                         input: input,
                         precipitationTime: precipitationTime,
+                        temperatureUnit: units.temperature,
+                        windSpeedUnit: units.windSpeed,
                       ),
                       style: theme.textTheme.bodyLarge,
                     ),

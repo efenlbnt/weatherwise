@@ -55,6 +55,11 @@ class HomePage extends ConsumerWidget {
               tooltip: l10n.savedLocationsTitle,
               icon: const Icon(Icons.location_city),
             ),
+            IconButton(
+              onPressed: () => context.go('/settings'),
+              tooltip: l10n.settingsTitle,
+              icon: const Icon(Icons.settings),
+            ),
           ],
         ),
         body: WeatherBackground(
