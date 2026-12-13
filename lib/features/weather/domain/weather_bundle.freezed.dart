@@ -12,6 +12,7 @@ part of 'weather_bundle.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
+
 /// @nodoc
 mixin _$WeatherBundle {
 
@@ -22,6 +23,8 @@ mixin _$WeatherBundle {
 @pragma('vm:prefer-inline')
 $WeatherBundleCopyWith<WeatherBundle> get copyWith => _$WeatherBundleCopyWithImpl<WeatherBundle>(this as WeatherBundle, _$identity);
 
+  /// Serializes this WeatherBundle to a JSON map.
+  Map<String, dynamic> toJson();
 
 
 @override
@@ -30,7 +33,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is WeatherBundle&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.current, _this.current) || other.current == _this.current)&&const DeepCollectionEquality().equals(other.hourly, _this.hourly)&&const DeepCollectionEquality().equals(other.daily, _this.daily)&&(identical(other.fetchedAt, _this.fetchedAt) || other.fetchedAt == _this.fetchedAt));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as WeatherBundle;
@@ -231,11 +234,11 @@ return $default(_that.location,_that.current,_that.hourly,_that.daily,_that.fetc
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class _WeatherBundle implements WeatherBundle {
   const _WeatherBundle({required this.location, required this.current, required  List<HourlyForecast> hourly, required  List<DailyForecast> daily, required this.fetchedAt}): _hourly = hourly,_daily = daily;
-  
+  factory _WeatherBundle.fromJson(Map<String, dynamic> json) => _$WeatherBundleFromJson(json);
 
 @override final  Location location;
 @override final  CurrentWeather current;
@@ -261,14 +264,17 @@ class _WeatherBundle implements WeatherBundle {
 @pragma('vm:prefer-inline')
 _$WeatherBundleCopyWith<_WeatherBundle> get copyWith => __$WeatherBundleCopyWithImpl<_WeatherBundle>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$WeatherBundleToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _WeatherBundle&&(identical(other.location, location) || other.location == location)&&(identical(other.current, current) || other.current == current)&&const DeepCollectionEquality().equals(other.hourly, _hourly)&&const DeepCollectionEquality().equals(other.daily, _daily)&&(identical(other.fetchedAt, fetchedAt) || other.fetchedAt == fetchedAt));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
     return Object.hash(runtimeType,location,current,const DeepCollectionEquality().hash(_hourly),const DeepCollectionEquality().hash(_daily),fetchedAt);

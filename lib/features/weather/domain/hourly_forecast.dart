@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:weatherwise/features/weather/domain/weather_condition.dart';
 
 part 'hourly_forecast.freezed.dart';
+part 'hourly_forecast.g.dart';
 
 @freezed
 abstract class HourlyForecast with _$HourlyForecast {
@@ -18,6 +19,7 @@ abstract class HourlyForecast with _$HourlyForecast {
 
     /// %.
     required int precipitationProbability,
+    @JsonKey(unknownEnumValue: WeatherCondition.unknown)
     required WeatherCondition condition,
 
     /// km/h.
@@ -25,4 +27,6 @@ abstract class HourlyForecast with _$HourlyForecast {
     required double uvIndex,
     required bool isDay,
   }) = _HourlyForecast;
+
+  factory fromJson(Map<String, dynamic> json) => _$HourlyForecastFromJson(json);
 }

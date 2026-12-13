@@ -336,5 +336,38 @@
     }
   },
   "outfitReasonFeelsColdPreference": "A bit warmer than usual, as you prefer",
-  "outfitReasonFeelsWarmPreference": "A bit lighter than usual, as you prefer"
+  "outfitReasonFeelsWarmPreference": "A bit lighter than usual, as you prefer",
+  "lastUpdatedJustNow": "Last updated: just now",
+  "lastUpdatedMinutes": "Last updated: {count, plural, one{{count} minute ago} other{{count} minutes ago}}",
+  "@lastUpdatedMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lastUpdatedHours": "Last updated: {count, plural, one{{count} hour ago} other{{count} hours ago}}",
+  "@lastUpdatedHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lastUpdatedDays": "Last updated: {count, plural, one{{count} day ago} other{{count} days ago}}",
+  "@lastUpdatedDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lastUpdatedOffline": "{lastUpdated} · offline",
+  "@lastUpdatedOffline": {
+    "placeholders": {
+      "lastUpdated": {
+        "type": "String"
+      }
+    }
+  }
 }

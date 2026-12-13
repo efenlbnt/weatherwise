@@ -19,3 +19,6 @@ Kapsam dışı ama ileride yapılabilecek fikirler.
 - Kıyafet motoru: eşik ile gösterim yuvarlaması tutarlılığı (9,6° "10°" yazılıyor ama soğuk bandında; UV 5,5 "6 / Yüksek" ama `highUv` değil)
 - Kıyafet motoru: sıcaklık farkı da günün kalan saatlerinden hesaplansın; rüzgarlı yağmurda şemsiye yerine yalnız yağmurluk
 - Hassasiyet kaydedilemezse kullanıcıya bildirim; detay sheet'i açıkken gelen yenilemeyi yansıtma
+- Gün sınırını aşmış önbelleği tamamen gizlemek yerine kırpılmış olarak göster (geçmiş saatler/günler atılır, kıyafet kartı gizlenir)
+- Silinen şehrin `weather_cache_<id>` kaydını temizle
+- `Weather.build` ile `refresh()` yarışı: `build` de `_generation` kontrolü yapsın

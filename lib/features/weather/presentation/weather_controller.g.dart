@@ -9,17 +9,20 @@ part of 'weather_controller.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// The weather of [location]. A failed load is an `AsyncError` whose error is
-/// the [AppFailure] itself.
+/// the [AppFailure] itself; when a stored forecast was shown meanwhile, it
+/// stays the error's value (`hasValue`), i.e. "offline, old data".
 
 @ProviderFor(Weather)
 final weatherProvider = WeatherFamily._();
 
 /// The weather of [location]. A failed load is an `AsyncError` whose error is
-/// the [AppFailure] itself.
+/// the [AppFailure] itself; when a stored forecast was shown meanwhile, it
+/// stays the error's value (`hasValue`), i.e. "offline, old data".
 final class WeatherProvider
     extends $AsyncNotifierProvider<Weather, WeatherBundle> {
   /// The weather of [location]. A failed load is an `AsyncError` whose error is
-  /// the [AppFailure] itself.
+  /// the [AppFailure] itself; when a stored forecast was shown meanwhile, it
+  /// stays the error's value (`hasValue`), i.e. "offline, old data".
   WeatherProvider._({
     required WeatherFamily super.from,
     required Location super.argument,
@@ -56,10 +59,11 @@ final class WeatherProvider
   }
 }
 
-String _$weatherHash() => r'48ad20661258c5c9c8fbba5b3b9db5dbc543a6aa';
+String _$weatherHash() => r'feb2506f553724484695bfb608f48e0851dd6018';
 
 /// The weather of [location]. A failed load is an `AsyncError` whose error is
-/// the [AppFailure] itself.
+/// the [AppFailure] itself; when a stored forecast was shown meanwhile, it
+/// stays the error's value (`hasValue`), i.e. "offline, old data".
 
 final class WeatherFamily extends $Family
     with
@@ -80,7 +84,8 @@ final class WeatherFamily extends $Family
       );
 
   /// The weather of [location]. A failed load is an `AsyncError` whose error is
-  /// the [AppFailure] itself.
+  /// the [AppFailure] itself; when a stored forecast was shown meanwhile, it
+  /// stays the error's value (`hasValue`), i.e. "offline, old data".
 
   WeatherProvider call(Location location) =>
       WeatherProvider._(argument: location, from: this);
@@ -90,7 +95,8 @@ final class WeatherFamily extends $Family
 }
 
 /// The weather of [location]. A failed load is an `AsyncError` whose error is
-/// the [AppFailure] itself.
+/// the [AppFailure] itself; when a stored forecast was shown meanwhile, it
+/// stays the error's value (`hasValue`), i.e. "offline, old data".
 
 abstract class _$Weather extends $AsyncNotifier<WeatherBundle> {
   late final _$args = ref.$arg as Location;

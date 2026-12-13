@@ -17,7 +17,8 @@ const weatherRefreshInterval = Duration(minutes: 30);
 Duration? _noRetry(int retryCount, Object error) => null;
 
 /// The weather of [location]. A failed load is an `AsyncError` whose error is
-/// the [AppFailure] itself.
+/// the [AppFailure] itself; when a stored forecast was shown meanwhile, it
+/// stays the error's value (`hasValue`), i.e. "offline, old data".
 @Riverpod(retry: _noRetry)
 class Weather extends _$Weather {
   Timer? _refreshTimer;
@@ -29,9 +30,20 @@ class Weather extends _$Weather {
   Future<WeatherBundle> build(Location location) async {
     ref.onDispose(() => _refreshTimer?.cancel());
     _generation++;
-    final result = await ref
-        .watch(weatherRepositoryProvider)
-        .getWeather(location);
+    final repository = ref.watch(weatherRepositoryProvider);
+    // Stale-while-revalidate: what was stored shows at once, the network
+    // answer replaces it. Not when a forecast is already on screen (an
+    // automatic retry): it is newer, and overwriting it would also hide an
+    // "offline" mark until the answer arrives.
+    if (!state.hasValue) {
+      final cached = await repository.getCachedWeather(location);
+      if (cached != null && ref.mounted) state = AsyncData(cached);
+    }
+    // Disposed while reading: nobody awaits the result, so skip the request.
+    if (!ref.mounted) {
+      Error.throwWithStackTrace(const UnknownFailure(), StackTrace.current);
+    }
+    final result = await repository.getWeather(location);
     // Also after a failure, so a passing outage heals without user action.
     if (ref.mounted) _scheduleRefresh();
     switch (result) {

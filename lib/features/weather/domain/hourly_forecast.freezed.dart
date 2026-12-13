@@ -12,6 +12,7 @@ part of 'hourly_forecast.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
+
 /// @nodoc
 mixin _$HourlyForecast {
 
@@ -20,7 +21,7 @@ mixin _$HourlyForecast {
  DateTime get time;/// °C.
  double get temperature;/// °C.
  double get apparentTemperature;/// %.
- int get precipitationProbability; WeatherCondition get condition;/// km/h.
+ int get precipitationProbability;@JsonKey(unknownEnumValue: WeatherCondition.unknown) WeatherCondition get condition;/// km/h.
  double get windSpeed; double get uvIndex; bool get isDay;
 /// Create a copy of HourlyForecast
 /// with the given fields replaced by the non-null parameter values.
@@ -28,6 +29,8 @@ mixin _$HourlyForecast {
 @pragma('vm:prefer-inline')
 $HourlyForecastCopyWith<HourlyForecast> get copyWith => _$HourlyForecastCopyWithImpl<HourlyForecast>(this as HourlyForecast, _$identity);
 
+  /// Serializes this HourlyForecast to a JSON map.
+  Map<String, dynamic> toJson();
 
 
 @override
@@ -36,7 +39,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is HourlyForecast&&(identical(other.time, _this.time) || other.time == _this.time)&&(identical(other.temperature, _this.temperature) || other.temperature == _this.temperature)&&(identical(other.apparentTemperature, _this.apparentTemperature) || other.apparentTemperature == _this.apparentTemperature)&&(identical(other.precipitationProbability, _this.precipitationProbability) || other.precipitationProbability == _this.precipitationProbability)&&(identical(other.condition, _this.condition) || other.condition == _this.condition)&&(identical(other.windSpeed, _this.windSpeed) || other.windSpeed == _this.windSpeed)&&(identical(other.uvIndex, _this.uvIndex) || other.uvIndex == _this.uvIndex)&&(identical(other.isDay, _this.isDay) || other.isDay == _this.isDay));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as HourlyForecast;
@@ -57,7 +60,7 @@ abstract mixin class $HourlyForecastCopyWith<$Res>  {
   factory $HourlyForecastCopyWith(HourlyForecast value, $Res Function(HourlyForecast) _then) = _$HourlyForecastCopyWithImpl;
 @useResult
 $Res call({
- DateTime time, double temperature, double apparentTemperature, int precipitationProbability, WeatherCondition condition, double windSpeed, double uvIndex, bool isDay
+ DateTime time, double temperature, double apparentTemperature, int precipitationProbability,@JsonKey(unknownEnumValue: WeatherCondition.unknown) WeatherCondition condition, double windSpeed, double uvIndex, bool isDay
 });
 
 
@@ -169,7 +172,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime time,  double temperature,  double apparentTemperature,  int precipitationProbability,  WeatherCondition condition,  double windSpeed,  double uvIndex,  bool isDay)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime time,  double temperature,  double apparentTemperature,  int precipitationProbability, @JsonKey(unknownEnumValue: WeatherCondition.unknown)  WeatherCondition condition,  double windSpeed,  double uvIndex,  bool isDay)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _HourlyForecast() when $default != null:
 return $default(_that.time,_that.temperature,_that.apparentTemperature,_that.precipitationProbability,_that.condition,_that.windSpeed,_that.uvIndex,_that.isDay);case _:
@@ -190,7 +193,7 @@ return $default(_that.time,_that.temperature,_that.apparentTemperature,_that.pre
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime time,  double temperature,  double apparentTemperature,  int precipitationProbability,  WeatherCondition condition,  double windSpeed,  double uvIndex,  bool isDay)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime time,  double temperature,  double apparentTemperature,  int precipitationProbability, @JsonKey(unknownEnumValue: WeatherCondition.unknown)  WeatherCondition condition,  double windSpeed,  double uvIndex,  bool isDay)  $default,) {final _that = this;
 switch (_that) {
 case _HourlyForecast():
 return $default(_that.time,_that.temperature,_that.apparentTemperature,_that.precipitationProbability,_that.condition,_that.windSpeed,_that.uvIndex,_that.isDay);case _:
@@ -210,7 +213,7 @@ return $default(_that.time,_that.temperature,_that.apparentTemperature,_that.pre
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime time,  double temperature,  double apparentTemperature,  int precipitationProbability,  WeatherCondition condition,  double windSpeed,  double uvIndex,  bool isDay)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime time,  double temperature,  double apparentTemperature,  int precipitationProbability, @JsonKey(unknownEnumValue: WeatherCondition.unknown)  WeatherCondition condition,  double windSpeed,  double uvIndex,  bool isDay)?  $default,) {final _that = this;
 switch (_that) {
 case _HourlyForecast() when $default != null:
 return $default(_that.time,_that.temperature,_that.apparentTemperature,_that.precipitationProbability,_that.condition,_that.windSpeed,_that.uvIndex,_that.isDay);case _:
@@ -222,11 +225,11 @@ return $default(_that.time,_that.temperature,_that.apparentTemperature,_that.pre
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class _HourlyForecast implements HourlyForecast {
-  const _HourlyForecast({required this.time, required this.temperature, required this.apparentTemperature, required this.precipitationProbability, required this.condition, required this.windSpeed, required this.uvIndex, required this.isDay});
-  
+  const _HourlyForecast({required this.time, required this.temperature, required this.apparentTemperature, required this.precipitationProbability, @JsonKey(unknownEnumValue: WeatherCondition.unknown) required this.condition, required this.windSpeed, required this.uvIndex, required this.isDay});
+  factory _HourlyForecast.fromJson(Map<String, dynamic> json) => _$HourlyForecastFromJson(json);
 
 /// Wall-clock time at the location, stored as a UTC-flagged value.
 /// Never call `toLocal()` on it or compare it with `DateTime.now()`.
@@ -237,7 +240,7 @@ class _HourlyForecast implements HourlyForecast {
 @override final  double apparentTemperature;
 /// %.
 @override final  int precipitationProbability;
-@override final  WeatherCondition condition;
+@override@JsonKey(unknownEnumValue: WeatherCondition.unknown) final  WeatherCondition condition;
 /// km/h.
 @override final  double windSpeed;
 @override final  double uvIndex;
@@ -249,14 +252,17 @@ class _HourlyForecast implements HourlyForecast {
 @pragma('vm:prefer-inline')
 _$HourlyForecastCopyWith<_HourlyForecast> get copyWith => __$HourlyForecastCopyWithImpl<_HourlyForecast>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$HourlyForecastToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _HourlyForecast&&(identical(other.time, time) || other.time == time)&&(identical(other.temperature, temperature) || other.temperature == temperature)&&(identical(other.apparentTemperature, apparentTemperature) || other.apparentTemperature == apparentTemperature)&&(identical(other.precipitationProbability, precipitationProbability) || other.precipitationProbability == precipitationProbability)&&(identical(other.condition, condition) || other.condition == condition)&&(identical(other.windSpeed, windSpeed) || other.windSpeed == windSpeed)&&(identical(other.uvIndex, uvIndex) || other.uvIndex == uvIndex)&&(identical(other.isDay, isDay) || other.isDay == isDay));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
     return Object.hash(runtimeType,time,temperature,apparentTemperature,precipitationProbability,condition,windSpeed,uvIndex,isDay);
@@ -275,7 +281,7 @@ abstract mixin class _$HourlyForecastCopyWith<$Res> implements $HourlyForecastCo
   factory _$HourlyForecastCopyWith(_HourlyForecast value, $Res Function(_HourlyForecast) _then) = __$HourlyForecastCopyWithImpl;
 @override @useResult
 $Res call({
- DateTime time, double temperature, double apparentTemperature, int precipitationProbability, WeatherCondition condition, double windSpeed, double uvIndex, bool isDay
+ DateTime time, double temperature, double apparentTemperature, int precipitationProbability,@JsonKey(unknownEnumValue: WeatherCondition.unknown) WeatherCondition condition, double windSpeed, double uvIndex, bool isDay
 });
 
 

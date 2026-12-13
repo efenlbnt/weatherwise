@@ -180,6 +180,7 @@ class _LocationWeather extends ConsumerWidget {
             locationName: location.isCurrent
                 ? l10n.currentLocation
                 : location.name,
+            isOffline: weather.error is NetworkFailure,
           ),
         ),
       );

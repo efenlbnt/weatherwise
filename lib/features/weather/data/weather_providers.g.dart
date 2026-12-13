@@ -90,6 +90,47 @@ final class WeatherApiProvider
 
 String _$weatherApiHash() => r'59b3a96e82dd35c3f085721f7e30fdaf4f51d064';
 
+@ProviderFor(weatherCache)
+final weatherCacheProvider = WeatherCacheProvider._();
+
+final class WeatherCacheProvider
+    extends $FunctionalProvider<WeatherCache, WeatherCache, WeatherCache>
+    with $Provider<WeatherCache> {
+  WeatherCacheProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'weatherCacheProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$weatherCacheHash();
+
+  @$internal
+  @override
+  $ProviderElement<WeatherCache> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  WeatherCache create(Ref ref) {
+    return weatherCache(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(WeatherCache value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<WeatherCache>(value),
+    );
+  }
+}
+
+String _$weatherCacheHash() => r'b2eb615ba5bfec268e61289630de96ac2230560e';
+
 @ProviderFor(weatherRepository)
 final weatherRepositoryProvider = WeatherRepositoryProvider._();
 
@@ -135,4 +176,4 @@ final class WeatherRepositoryProvider
   }
 }
 
-String _$weatherRepositoryHash() => r'9de8f222d45c551ce69d2a1e8a521fd94420f01c';
+String _$weatherRepositoryHash() => r'2b3be8d013e8f810ccec4bc128c147017bec6f04';

@@ -16,6 +16,7 @@ import 'package:weatherwise/features/weather/domain/weather_bundle.dart';
 import 'package:weatherwise/features/weather/presentation/home_page.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/current_conditions.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/hourly_forecast_section.dart';
+import 'package:weatherwise/features/weather/presentation/widgets/last_updated_indicator.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/weather_error_view.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/weather_skeleton.dart';
 
@@ -597,6 +598,63 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byTooltip('Refresh'), findsNothing);
+    });
+  });
+
+  group('offline indicator', () {
+    testWidgets('a stored forecast shows, marked offline, when the network '
+        'fails', (tester) async {
+      await pumpHome(
+        tester,
+        weather: FakeWeatherRepository(
+          weather: [_network],
+          cached: {istanbul: weatherBundleAt(21)},
+        ),
+        saved: [istanbul],
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('21°'), findsOneWidget);
+      expect(find.byType(WeatherErrorView), findsNothing);
+      expect(find.byType(LastUpdatedIndicator), findsOneWidget);
+      expect(find.byIcon(Icons.cloud_off), findsOneWidget);
+      expect(find.textContaining('· offline'), findsOneWidget);
+    });
+
+    testWidgets('a stored forecast after a server error is not called '
+        'offline', (tester) async {
+      await pumpHome(
+        tester,
+        weather: FakeWeatherRepository(
+          weather: [const Failure<WeatherBundle>(ServerFailure())],
+          cached: {istanbul: weatherBundleAt(21)},
+        ),
+        saved: [istanbul],
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('21°'), findsOneWidget);
+      expect(find.byType(WeatherErrorView), findsNothing);
+      expect(find.byType(LastUpdatedIndicator), findsOneWidget);
+      expect(find.byIcon(Icons.cloud_off), findsNothing);
+      expect(find.textContaining('offline'), findsNothing);
+    });
+
+    testWidgets('a fresh forecast is not marked offline', (tester) async {
+      await pumpHome(
+        tester,
+        weather: FakeWeatherRepository(
+          weather: [Success(weatherBundleAt(25))],
+          cached: {istanbul: weatherBundleAt(21)},
+        ),
+        saved: [istanbul],
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('25°'), findsOneWidget);
+      expect(find.byType(LastUpdatedIndicator), findsOneWidget);
+      expect(find.byIcon(Icons.cloud_off), findsNothing);
+      expect(find.textContaining('offline'), findsNothing);
     });
   });
 }

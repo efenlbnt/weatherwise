@@ -7,6 +7,7 @@ import 'package:weatherwise/features/outfit/domain/sensitivity_repository.dart';
 import 'package:weatherwise/features/outfit/domain/thermal_sensitivity.dart';
 import 'package:weatherwise/features/weather/domain/location.dart';
 import 'package:weatherwise/features/weather/domain/weather_bundle.dart';
+import 'package:weatherwise/features/weather/domain/weather_cache.dart';
 import 'package:weatherwise/features/weather/domain/weather_repository.dart';
 
 class FakeLocationService implements LocationService {
@@ -85,6 +86,7 @@ class FakeWeatherRepository implements WeatherRepository {
     this.results = const [],
     List<FutureOr<Result<WeatherBundle>>> weather = const [],
     this.onGetWeather,
+    this.cached = const {},
   }) : weather = [...weather];
 
   final List<Location> results;
@@ -92,6 +94,9 @@ class FakeWeatherRepository implements WeatherRepository {
 
   final List<FutureOr<Result<WeatherBundle>>> weather;
   FutureOr<Result<WeatherBundle>> Function(Location location)? onGetWeather;
+
+  /// What [getCachedWeather] answers, by location.
+  final Map<Location, WeatherBundle> cached;
 
   /// The location of every [getWeather] call.
   final List<Location> weatherRequests = [];
@@ -105,11 +110,30 @@ class FakeWeatherRepository implements WeatherRepository {
   }
 
   @override
+  Future<WeatherBundle?> getCachedWeather(Location location) async =>
+      cached[location];
+
+  @override
   Future<Result<List<Location>>> searchLocations(
     String query, {
     String language = 'en',
   }) async {
     queries.add(query);
     return Success(results);
+  }
+}
+
+/// Keeps the bundles in memory, by location id.
+class FakeWeatherCache implements WeatherCache {
+  new();
+
+  final Map<int, WeatherBundle> stored = {};
+
+  @override
+  Future<WeatherBundle?> read(Location location) async => stored[location.id];
+
+  @override
+  Future<void> write(WeatherBundle bundle) async {
+    stored[bundle.location.id] = bundle;
   }
 }

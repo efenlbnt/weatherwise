@@ -4,6 +4,7 @@ import 'package:weatherwise/features/weather/domain/weather_bundle.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/current_conditions.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/daily_forecast_list.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/hourly_forecast_section.dart';
+import 'package:weatherwise/features/weather/presentation/widgets/last_updated_indicator.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/weather_details_grid.dart';
 
 /// The weather of one location, laid out for the available width: a single
@@ -11,7 +12,12 @@ import 'package:weatherwise/features/weather/presentation/widgets/weather_detail
 ///
 /// Like its sections, it does not scroll on its own.
 class WeatherView extends StatelessWidget {
-  const new({required this.bundle, required this.locationName, super.key});
+  const new({
+    required this.bundle,
+    required this.locationName,
+    this.isOffline = false,
+    super.key,
+  });
 
   /// Available width from which the forecast moves next to the conditions.
   static const twoColumnBreakpoint = 840.0;
@@ -27,11 +33,18 @@ class WeatherView extends StatelessWidget {
   /// Already localized; the device's own position has no name of its own.
   final String locationName;
 
+  /// The weather is a stored one, because the network failed.
+  final bool isOffline;
+
   @override
   Widget build(BuildContext context) {
-    final current = CurrentConditions(
-      bundle: bundle,
-      locationName: locationName,
+    final current = Column(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 8,
+      children: [
+        CurrentConditions(bundle: bundle, locationName: locationName),
+        LastUpdatedIndicator(fetchedAt: bundle.fetchedAt, isOffline: isOffline),
+      ],
     );
     final outfit = OutfitCard(bundle: bundle);
     final hourly = HourlyForecastSection(hourly: bundle.hourly);

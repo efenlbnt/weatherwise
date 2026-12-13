@@ -435,4 +435,45 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get outfitReasonFeelsWarmPreference =>
       'Tercihine göre biraz daha ince önerdik';
+
+  @override
+  String get lastUpdatedJustNow => 'Son güncelleme: az önce';
+
+  @override
+  String lastUpdatedMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dakika önce',
+      one: '$count dakika önce',
+    );
+    return 'Son güncelleme: $_temp0';
+  }
+
+  @override
+  String lastUpdatedHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count saat önce',
+      one: '$count saat önce',
+    );
+    return 'Son güncelleme: $_temp0';
+  }
+
+  @override
+  String lastUpdatedDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün önce',
+      one: '$count gün önce',
+    );
+    return 'Son güncelleme: $_temp0';
+  }
+
+  @override
+  String lastUpdatedOffline(String lastUpdated) {
+    return '$lastUpdated · çevrimdışı';
+  }
 }

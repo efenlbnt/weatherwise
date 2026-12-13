@@ -12,11 +12,12 @@ part of 'daily_forecast.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
+
 /// @nodoc
 mixin _$DailyForecast {
 
 /// Midnight of the day, wall-clock time at the location (UTC-flagged).
- DateTime get date; WeatherCondition get condition;/// °C.
+ DateTime get date;@JsonKey(unknownEnumValue: WeatherCondition.unknown) WeatherCondition get condition;/// °C.
  double get temperatureMax;/// °C.
  double get temperatureMin;/// %.
  int get precipitationProbabilityMax;/// Wall-clock time at the location, stored as a UTC-flagged value.
@@ -31,6 +32,8 @@ mixin _$DailyForecast {
 @pragma('vm:prefer-inline')
 $DailyForecastCopyWith<DailyForecast> get copyWith => _$DailyForecastCopyWithImpl<DailyForecast>(this as DailyForecast, _$identity);
 
+  /// Serializes this DailyForecast to a JSON map.
+  Map<String, dynamic> toJson();
 
 
 @override
@@ -39,7 +42,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is DailyForecast&&(identical(other.date, _this.date) || other.date == _this.date)&&(identical(other.condition, _this.condition) || other.condition == _this.condition)&&(identical(other.temperatureMax, _this.temperatureMax) || other.temperatureMax == _this.temperatureMax)&&(identical(other.temperatureMin, _this.temperatureMin) || other.temperatureMin == _this.temperatureMin)&&(identical(other.precipitationProbabilityMax, _this.precipitationProbabilityMax) || other.precipitationProbabilityMax == _this.precipitationProbabilityMax)&&(identical(other.sunrise, _this.sunrise) || other.sunrise == _this.sunrise)&&(identical(other.sunset, _this.sunset) || other.sunset == _this.sunset)&&(identical(other.uvIndexMax, _this.uvIndexMax) || other.uvIndexMax == _this.uvIndexMax)&&(identical(other.windSpeedMax, _this.windSpeedMax) || other.windSpeedMax == _this.windSpeedMax));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as DailyForecast;
@@ -60,7 +63,7 @@ abstract mixin class $DailyForecastCopyWith<$Res>  {
   factory $DailyForecastCopyWith(DailyForecast value, $Res Function(DailyForecast) _then) = _$DailyForecastCopyWithImpl;
 @useResult
 $Res call({
- DateTime date, WeatherCondition condition, double temperatureMax, double temperatureMin, int precipitationProbabilityMax, DateTime sunrise, DateTime sunset, double uvIndexMax, double windSpeedMax
+ DateTime date,@JsonKey(unknownEnumValue: WeatherCondition.unknown) WeatherCondition condition, double temperatureMax, double temperatureMin, int precipitationProbabilityMax, DateTime sunrise, DateTime sunset, double uvIndexMax, double windSpeedMax
 });
 
 
@@ -173,7 +176,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime date,  WeatherCondition condition,  double temperatureMax,  double temperatureMin,  int precipitationProbabilityMax,  DateTime sunrise,  DateTime sunset,  double uvIndexMax,  double windSpeedMax)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime date, @JsonKey(unknownEnumValue: WeatherCondition.unknown)  WeatherCondition condition,  double temperatureMax,  double temperatureMin,  int precipitationProbabilityMax,  DateTime sunrise,  DateTime sunset,  double uvIndexMax,  double windSpeedMax)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DailyForecast() when $default != null:
 return $default(_that.date,_that.condition,_that.temperatureMax,_that.temperatureMin,_that.precipitationProbabilityMax,_that.sunrise,_that.sunset,_that.uvIndexMax,_that.windSpeedMax);case _:
@@ -194,7 +197,7 @@ return $default(_that.date,_that.condition,_that.temperatureMax,_that.temperatur
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime date,  WeatherCondition condition,  double temperatureMax,  double temperatureMin,  int precipitationProbabilityMax,  DateTime sunrise,  DateTime sunset,  double uvIndexMax,  double windSpeedMax)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime date, @JsonKey(unknownEnumValue: WeatherCondition.unknown)  WeatherCondition condition,  double temperatureMax,  double temperatureMin,  int precipitationProbabilityMax,  DateTime sunrise,  DateTime sunset,  double uvIndexMax,  double windSpeedMax)  $default,) {final _that = this;
 switch (_that) {
 case _DailyForecast():
 return $default(_that.date,_that.condition,_that.temperatureMax,_that.temperatureMin,_that.precipitationProbabilityMax,_that.sunrise,_that.sunset,_that.uvIndexMax,_that.windSpeedMax);case _:
@@ -214,7 +217,7 @@ return $default(_that.date,_that.condition,_that.temperatureMax,_that.temperatur
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime date,  WeatherCondition condition,  double temperatureMax,  double temperatureMin,  int precipitationProbabilityMax,  DateTime sunrise,  DateTime sunset,  double uvIndexMax,  double windSpeedMax)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime date, @JsonKey(unknownEnumValue: WeatherCondition.unknown)  WeatherCondition condition,  double temperatureMax,  double temperatureMin,  int precipitationProbabilityMax,  DateTime sunrise,  DateTime sunset,  double uvIndexMax,  double windSpeedMax)?  $default,) {final _that = this;
 switch (_that) {
 case _DailyForecast() when $default != null:
 return $default(_that.date,_that.condition,_that.temperatureMax,_that.temperatureMin,_that.precipitationProbabilityMax,_that.sunrise,_that.sunset,_that.uvIndexMax,_that.windSpeedMax);case _:
@@ -226,15 +229,15 @@ return $default(_that.date,_that.condition,_that.temperatureMax,_that.temperatur
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class _DailyForecast implements DailyForecast {
-  const _DailyForecast({required this.date, required this.condition, required this.temperatureMax, required this.temperatureMin, required this.precipitationProbabilityMax, required this.sunrise, required this.sunset, required this.uvIndexMax, required this.windSpeedMax});
-  
+  const _DailyForecast({required this.date, @JsonKey(unknownEnumValue: WeatherCondition.unknown) required this.condition, required this.temperatureMax, required this.temperatureMin, required this.precipitationProbabilityMax, required this.sunrise, required this.sunset, required this.uvIndexMax, required this.windSpeedMax});
+  factory _DailyForecast.fromJson(Map<String, dynamic> json) => _$DailyForecastFromJson(json);
 
 /// Midnight of the day, wall-clock time at the location (UTC-flagged).
 @override final  DateTime date;
-@override final  WeatherCondition condition;
+@override@JsonKey(unknownEnumValue: WeatherCondition.unknown) final  WeatherCondition condition;
 /// °C.
 @override final  double temperatureMax;
 /// °C.
@@ -257,14 +260,17 @@ class _DailyForecast implements DailyForecast {
 @pragma('vm:prefer-inline')
 _$DailyForecastCopyWith<_DailyForecast> get copyWith => __$DailyForecastCopyWithImpl<_DailyForecast>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$DailyForecastToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _DailyForecast&&(identical(other.date, date) || other.date == date)&&(identical(other.condition, condition) || other.condition == condition)&&(identical(other.temperatureMax, temperatureMax) || other.temperatureMax == temperatureMax)&&(identical(other.temperatureMin, temperatureMin) || other.temperatureMin == temperatureMin)&&(identical(other.precipitationProbabilityMax, precipitationProbabilityMax) || other.precipitationProbabilityMax == precipitationProbabilityMax)&&(identical(other.sunrise, sunrise) || other.sunrise == sunrise)&&(identical(other.sunset, sunset) || other.sunset == sunset)&&(identical(other.uvIndexMax, uvIndexMax) || other.uvIndexMax == uvIndexMax)&&(identical(other.windSpeedMax, windSpeedMax) || other.windSpeedMax == windSpeedMax));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
     return Object.hash(runtimeType,date,condition,temperatureMax,temperatureMin,precipitationProbabilityMax,sunrise,sunset,uvIndexMax,windSpeedMax);
@@ -283,7 +289,7 @@ abstract mixin class _$DailyForecastCopyWith<$Res> implements $DailyForecastCopy
   factory _$DailyForecastCopyWith(_DailyForecast value, $Res Function(_DailyForecast) _then) = __$DailyForecastCopyWithImpl;
 @override @useResult
 $Res call({
- DateTime date, WeatherCondition condition, double temperatureMax, double temperatureMin, int precipitationProbabilityMax, DateTime sunrise, DateTime sunset, double uvIndexMax, double windSpeedMax
+ DateTime date,@JsonKey(unknownEnumValue: WeatherCondition.unknown) WeatherCondition condition, double temperatureMax, double temperatureMin, int precipitationProbabilityMax, DateTime sunrise, DateTime sunset, double uvIndexMax, double windSpeedMax
 });
 
 

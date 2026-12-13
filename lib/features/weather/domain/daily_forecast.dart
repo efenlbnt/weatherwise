@@ -2,12 +2,14 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:weatherwise/features/weather/domain/weather_condition.dart';
 
 part 'daily_forecast.freezed.dart';
+part 'daily_forecast.g.dart';
 
 @freezed
 abstract class DailyForecast with _$DailyForecast {
   const factory({
     /// Midnight of the day, wall-clock time at the location (UTC-flagged).
     required DateTime date,
+    @JsonKey(unknownEnumValue: WeatherCondition.unknown)
     required WeatherCondition condition,
 
     /// °C.
@@ -31,4 +33,6 @@ abstract class DailyForecast with _$DailyForecast {
     /// km/h.
     required double windSpeedMax,
   }) = _DailyForecast;
+
+  factory fromJson(Map<String, dynamic> json) => _$DailyForecastFromJson(json);
 }

@@ -120,5 +120,10 @@
   "outfitReasonMild": "Hissedilen {temperature} — rahat bir hava",
   "outfitReasonWarm": "Hissedilen {temperature} — ince giyin",
   "outfitReasonFeelsColdPreference": "Tercihine göre biraz daha kalın önerdik",
-  "outfitReasonFeelsWarmPreference": "Tercihine göre biraz daha ince önerdik"
+  "outfitReasonFeelsWarmPreference": "Tercihine göre biraz daha ince önerdik",
+  "lastUpdatedJustNow": "Son güncelleme: az önce",
+  "lastUpdatedMinutes": "Son güncelleme: {count, plural, one{{count} dakika önce} other{{count} dakika önce}}",
+  "lastUpdatedHours": "Son güncelleme: {count, plural, one{{count} saat önce} other{{count} saat önce}}",
+  "lastUpdatedDays": "Son güncelleme: {count, plural, one{{count} gün önce} other{{count} gün önce}}",
+  "lastUpdatedOffline": "{lastUpdated} · çevrimdışı"
 }

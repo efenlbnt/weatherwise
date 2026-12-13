@@ -5,7 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:weatherwise/core/error/app_failure.dart';
 import 'package:weatherwise/core/error/result.dart';
 import 'package:weatherwise/features/weather/data/weather_providers.dart';
+import 'package:weatherwise/features/weather/domain/location.dart';
 import 'package:weatherwise/features/weather/domain/weather_bundle.dart';
+import 'package:weatherwise/features/weather/domain/weather_repository.dart';
 import 'package:weatherwise/features/weather/presentation/weather_controller.dart';
 
 import '../../../helpers/fakes.dart';
@@ -17,6 +19,58 @@ import '../../../helpers/weather.dart';
 
 const _network = Failure<WeatherBundle>(NetworkFailure());
 const _server = Failure<WeatherBundle>(ServerFailure());
+
+/// A repository whose stored forecast arrives only when the test says so.
+class _SlowCacheRepository implements WeatherRepository {
+  final cacheRead = Completer<WeatherBundle?>();
+  final List<Location> weatherRequests = [];
+
+  @override
+  Future<WeatherBundle?> getCachedWeather(Location location) =>
+      cacheRead.future;
+
+  @override
+  Future<Result<WeatherBundle>> getWeather(Location location) async {
+    weatherRequests.add(location);
+    return _network;
+  }
+
+  @override
+  Future<Result<List<Location>>> searchLocations(
+    String query, {
+    String language = 'en',
+  }) async => const Success([]);
+}
+
+/// Counts how often the stored forecast is read.
+class _CountingCacheRepository extends FakeWeatherRepository {
+  new({super.weather, super.cached});
+
+  int cacheReads = 0;
+
+  @override
+  Future<WeatherBundle?> getCachedWeather(Location location) {
+    cacheReads++;
+    return super.getCachedWeather(location);
+  }
+}
+
+/// One line per state, so a whole sequence reads at a glance: `loading`,
+/// `data(temperature)`, `error(failure)` and `error(failure) +
+/// value(temperature)`.
+String _describe(AsyncValue<WeatherBundle> state) {
+  final kept = state.hasValue
+      ? 'value(${state.value!.current.temperature})'
+      : '';
+  return switch (state) {
+    AsyncError(:final error) when state.hasValue =>
+      'error(${error.runtimeType}) + $kept',
+    AsyncError(:final error) => 'error(${error.runtimeType})',
+    AsyncData(:final value) => 'data(${value.current.temperature})',
+    AsyncLoading() when state.hasValue => 'loading + $kept',
+    AsyncLoading() => 'loading',
+  };
+}
 
 void main() {
   final first = weatherBundleAt(1);
@@ -31,8 +85,9 @@ void main() {
   ProviderContainer containerFor(
     List<FutureOr<Result<WeatherBundle>>> weather, {
     List<AsyncValue<WeatherBundle>>? states,
+    Map<Location, WeatherBundle> cached = const {},
   }) {
-    repository = FakeWeatherRepository(weather: weather);
+    repository = FakeWeatherRepository(weather: weather, cached: cached);
     final container = ProviderContainer(
       overrides: [weatherRepositoryProvider.overrideWithValue(repository)],
     )..listen(provider, (_, next) => states?.add(next), fireImmediately: true);
@@ -300,6 +355,237 @@ void main() {
       expect(state.hasValue, isFalse);
       expect(state.error, isA<ServerFailure>());
       container.dispose();
+    });
+  });
+
+  group('stored forecast (stale-while-revalidate)', () {
+    testWidgets('is shown at once, then replaced by the network answer', (
+      tester,
+    ) async {
+      final pending = Completer<Result<WeatherBundle>>();
+      final states = <AsyncValue<WeatherBundle>>[];
+      final container = containerFor(
+        [pending.future],
+        states: states,
+        cached: {istanbul: first},
+      );
+      await settle(tester);
+
+      final stale = container.read(provider);
+      expect(stale.value, first);
+      expect(stale.hasError, isFalse);
+
+      pending.complete(Success(second));
+      await settle(tester);
+
+      expect(container.read(provider), AsyncData<WeatherBundle>(second));
+      container.dispose();
+    });
+
+    testWidgets('stays the value of the error when the network fails', (
+      tester,
+    ) async {
+      final container = containerFor([_network], cached: {istanbul: first});
+      await settle(tester);
+
+      final state = container.read(provider);
+      expect(state.hasError, isTrue);
+      expect(state.error, isA<NetworkFailure>());
+      expect(state.hasValue, isTrue);
+      expect(state.value, first);
+      expect(state.isLoading, isFalse);
+      container.dispose();
+    });
+
+    testWidgets('without it a failure leaves nothing to show', (tester) async {
+      final container = containerFor([_network]);
+      await settle(tester);
+
+      final state = container.read(provider);
+      expect(state.hasError, isTrue);
+      expect(state.hasValue, isFalse);
+      container.dispose();
+    });
+  });
+
+  group('stale-while-revalidate sequence', () {
+    List<String> described(List<AsyncValue<WeatherBundle>> states) =>
+        states.map(_describe).toList();
+
+    testWidgets('loading, then the stored forecast, then the network answer', (
+      tester,
+    ) async {
+      final states = <AsyncValue<WeatherBundle>>[];
+      final container = containerFor(
+        [Success(second)],
+        states: states,
+        cached: {istanbul: first},
+      );
+      await settle(tester);
+
+      expect(described(states), ['loading', 'data(1.0)', 'data(2.0)']);
+      container.dispose();
+    });
+
+    testWidgets('loading, then the stored forecast, then the failure with the '
+        'forecast kept as value', (tester) async {
+      final states = <AsyncValue<WeatherBundle>>[];
+      final container = containerFor(
+        [_network],
+        states: states,
+        cached: {istanbul: first},
+      );
+      await settle(tester);
+
+      expect(described(states), [
+        'loading',
+        'data(1.0)',
+        'error(NetworkFailure) + value(1.0)',
+      ]);
+      container.dispose();
+    });
+
+    testWidgets('with nothing stored it is loading, then the network answer', (
+      tester,
+    ) async {
+      final states = <AsyncValue<WeatherBundle>>[];
+      final container = containerFor([Success(first)], states: states);
+      await settle(tester);
+
+      expect(described(states), ['loading', 'data(1.0)']);
+      container.dispose();
+    });
+
+    testWidgets('with nothing stored a failure is only an error', (
+      tester,
+    ) async {
+      final states = <AsyncValue<WeatherBundle>>[];
+      final container = containerFor([_network], states: states);
+      await settle(tester);
+
+      expect(described(states), ['loading', 'error(NetworkFailure)']);
+      container.dispose();
+    });
+
+    testWidgets('a successful refresh() leaves the offline state', (
+      tester,
+    ) async {
+      final states = <AsyncValue<WeatherBundle>>[];
+      final container = containerFor(
+        [_network, Success(second)],
+        states: states,
+        cached: {istanbul: first},
+      );
+      await settle(tester);
+      expect(container.read(provider).hasError, isTrue);
+      states.clear();
+
+      final failure = await container.read(provider.notifier).refresh();
+
+      expect(failure, isNull);
+      final state = container.read(provider);
+      expect(state, AsyncData<WeatherBundle>(second));
+      expect(state.hasError, isFalse);
+      expect(described(states), ['data(2.0)']);
+      container.dispose();
+    });
+
+    testWidgets('a failed refresh() stays offline with the stored forecast', (
+      tester,
+    ) async {
+      final container = containerFor(
+        [_network, _server],
+        cached: {istanbul: first},
+      );
+      await settle(tester);
+
+      final failure = await container.read(provider.notifier).refresh();
+
+      expect(failure, isA<ServerFailure>());
+      final state = container.read(provider);
+      expect(state.hasValue, isTrue);
+      expect(state.value, first);
+      expect(state.isLoading, isFalse);
+      container.dispose();
+    });
+
+    testWidgets('while offline the automatic retry after 30 minutes updates '
+        'the forecast', (tester) async {
+      final states = <AsyncValue<WeatherBundle>>[];
+      final container = containerFor(
+        [_network, Success(second)],
+        states: states,
+        cached: {istanbul: first},
+      );
+      await settle(tester);
+      expect(container.read(provider).hasError, isTrue);
+
+      await tester.pump(weatherRefreshInterval - const Duration(seconds: 1));
+      expect(repository.weatherRequests, hasLength(1));
+
+      await tester.pump(const Duration(seconds: 1));
+      await settle(tester);
+
+      expect(repository.weatherRequests, hasLength(2));
+      final state = container.read(provider);
+      expect(state, AsyncData<WeatherBundle>(second));
+      expect(state.hasError, isFalse);
+      expect(described(states).last, 'data(2.0)');
+      container.dispose();
+    });
+
+    testWidgets('while offline the automatic retry stays marked offline until '
+        'it answers, without reading the stored forecast again', (
+      tester,
+    ) async {
+      final pending = Completer<Result<WeatherBundle>>();
+      final counting = _CountingCacheRepository(
+        weather: [_network, pending.future],
+        cached: {istanbul: first},
+      );
+      final container = ProviderContainer(
+        overrides: [weatherRepositoryProvider.overrideWithValue(counting)],
+      )..listen(provider, (_, _) {});
+      await settle(tester);
+      expect(counting.cacheReads, 1);
+
+      await tester.pump(weatherRefreshInterval);
+
+      final retrying = container.read(provider);
+      // The forecast on screen is not overwritten by the stored one, so the
+      // offline mark does not flicker away while the retry runs.
+      expect(retrying.value, first);
+      expect(retrying.hasError, isTrue);
+      expect(counting.cacheReads, 1);
+
+      pending.complete(_network);
+      await settle(tester);
+
+      final offline = container.read(provider);
+      expect(offline.hasError, isTrue);
+      expect(offline.value, first);
+      expect(counting.cacheReads, 1);
+      container.dispose();
+    });
+
+    testWidgets('disposing while the stored forecast is still being read '
+        'leaves no error and no timer behind', (tester) async {
+      final slow = _SlowCacheRepository();
+      final container = ProviderContainer(
+        overrides: [weatherRepositoryProvider.overrideWithValue(slow)],
+      )..listen(provider, (_, _) {});
+      await settle(tester);
+
+      container.dispose();
+      slow.cacheRead.complete(first);
+      await settle(tester);
+      // A leaked refresh timer would fail the test when it ends; this lets
+      // it fire first if there is one.
+      await tester.pump(weatherRefreshInterval * 2);
+
+      expect(tester.takeException(), isNull);
+      // Nobody is listening any more, so no request is sent either.
+      expect(slow.weatherRequests, isEmpty);
     });
   });
 }

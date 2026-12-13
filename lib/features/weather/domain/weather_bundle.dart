@@ -5,6 +5,7 @@ import 'package:weatherwise/features/weather/domain/hourly_forecast.dart';
 import 'package:weatherwise/features/weather/domain/location.dart';
 
 part 'weather_bundle.freezed.dart';
+part 'weather_bundle.g.dart';
 
 @freezed
 abstract class WeatherBundle with _$WeatherBundle {
@@ -15,4 +16,6 @@ abstract class WeatherBundle with _$WeatherBundle {
     required List<DailyForecast> daily,
     required DateTime fetchedAt,
   }) = _WeatherBundle;
+
+  factory fromJson(Map<String, dynamic> json) => _$WeatherBundleFromJson(json);
 }

@@ -9,7 +9,7 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 | 03 | Konum ve şehir yönetimi | ✅ Tamamlandı | 2026-12-13 | 190 test. Web'de arama/ekleme elle doğrulandı; izin VERİLMİŞ tarayıcı konumu ve gerçek cihaz denemesi doğrulanmadı |
 | 04 | Ana ekran: güncel, saatlik, 7 günlük | ✅ Tamamlandı | 2026-12-13 | 358 test. Web'de telefon + geniş ekran elle doğrulandı; ekran görüntüleri `docs/media/` (adım 07'de yenilenecek). Tablet boyutu yalnız widget testiyle doğrulandı |
 | 05 | Kıyafet öneri motoru | ✅ Tamamlandı | 2026-12-13 | 506 test; motor domain'i satır kapsamı %100. Kart + detay sheet'i web'de elle doğrulandı. Web'de emoji fontu ilk açılışta geç yükleniyor (adım 07'de paketlenmiş ikonlarla çözülecek) |
-| 06 | Önbellek ve offline mod | ⏳ Bekliyor | | |
+| 06 | Önbellek ve offline mod | ✅ Tamamlandı | 2026-12-13 | 572 test (gerçek önbellekle iki oturumlu offline akış testi dahil). Web'de önbellek (localStorage) elle doğrulandı; gerçek cihazda uçak modu ve tarayıcıda ağ kesintisi elle DENENMEDİ |
 | 07 | Dinamik arka planlar ve animasyonlar | ⏳ Bekliyor | | |
 | 08 | Ayarlar ve yerelleştirme | ⏳ Bekliyor | | |
 | 09 | Testler, web demo, APK ve README | ⏳ Bekliyor | | |
@@ -43,7 +43,11 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 - 2026-12-13 — Hassasiyet seçimi şimdilik kıyafet detay sheet'inde (ayarlar ekranı adım 08'de de aynı `thermalSensitivityProvider`'ı kullanacak). Türkçe etiketler "Çabuk üşürüm / Normal / Çabuk ısınırım" ("Sıcak severim" ters anlaşılıyordu). Kaydetme hatası yalnız loglanır.
 - 2026-12-13 — İstisna: `OutfitCard` bir ConsumerWidget'tır (hassasiyeti provider'dan okur) ve saf sunum bileşeni `WeatherView` içine gömülüdür; bu yüzden widget testleri `ProviderScope` + `sensitivityRepositoryProvider` override'ı ister (`test/helpers/pump_app.dart`).
 - 2026-12-13 — Kullanıcı isteğiyle (kullanım limiti) kod/test/doküman yazan ajanlar Sonnet modeliyle çalıştırılıyor; `code-reviewer` ve şef mevcut modelde.
+- 2026-12-13 — Önbellek için Hive yerine `shared_preferences` (`SharedPreferencesAsync`): zaten bağımlılık, web'de localStorage, init gerekmez; anahtar `weather_cache_<location.id>`, değer bundle JSON'u (~12 KB). Okuma/yazma hatası fırlatılmaz (tekrar üretilebilir veri).
+- 2026-12-13 — Stale-while-revalidate controller'da: ekranda veri yoksa önce önbellek yayılır, sonra ağ. Ağ başarısız + önbellek var → `AsyncError` + önceki değer. "Çevrimdışı" etiketi yalnız `NetworkFailure`'da; diğer hatalarda yalnız "Son güncelleme: …".
+- 2026-12-13 — Önbellek kuralları: `fetchedAt` UTC saklanır; konumun gün sınırını aşmış (veya saati geri alınmış) önbellek GÖSTERİLMEZ (eski günün verisi "bugün" diye sunulmasın); mevcut konum önbelleği ~10 km'den (0,1°) uzaksa gösterilmez.
+- 2026-12-13 — "Son güncelleme" metni yalnız yeniden çizimde güncellenir (Timer yok).
 
 ## Son oturum
 <!-- Şef: her oturum sonunda 2-3 satırlık özet ve sıradaki adımı yaz -->
-2026-12-13 — Flutter SDK kuruldu, Adım 01 tamamlandı (iskelet, tema, CI, README taslağı, LICENSE). Adım 02 tamamlandı (domain modelleri, Open-Meteo istemcisi, repository, testler). Adım 03 tamamlandı (konum servisi, kayıtlı şehirler, arama ve şehir yönetimi ekranları, provider'lar). Adım 04 tamamlandı (ana ekran: güncel durum, saatlik grafik, 7 günlük liste, detay kartları, şehirler arası kaydırma, yenileme). Adım 05 tamamlandı (saf Dart kıyafet motoru, "Bugün ne giymeli?" kartı + detay sheet'i, README bölümü). Sıradaki: Adım 06 — Önbellek ve offline mod. Kullanıcıdan beklenen: konum iznini gerçek cihazda ve izin verilmiş tarayıcıda bir kez denemek.
+2026-12-13 — Flutter SDK kuruldu, Adım 01 tamamlandı (iskelet, tema, CI, README taslağı, LICENSE). Adım 02 tamamlandı (domain modelleri, Open-Meteo istemcisi, repository, testler). Adım 03 tamamlandı (konum servisi, kayıtlı şehirler, arama ve şehir yönetimi ekranları, provider'lar). Adım 04 tamamlandı (ana ekran: güncel durum, saatlik grafik, 7 günlük liste, detay kartları, şehirler arası kaydırma, yenileme). Adım 05 tamamlandı (saf Dart kıyafet motoru, "Bugün ne giymeli?" kartı + detay sheet'i, README bölümü). Adım 06 tamamlandı (önbellek, stale-while-revalidate, "son güncelleme · çevrimdışı" göstergesi). Sıradaki: Adım 07 — Dinamik arka planlar ve animasyonlar. Kullanıcıdan beklenen: konum iznini gerçek cihazda ve izin verilmiş tarayıcıda bir kez denemek.

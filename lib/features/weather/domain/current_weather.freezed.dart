@@ -12,6 +12,7 @@ part of 'current_weather.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
+
 /// @nodoc
 mixin _$CurrentWeather {
 
@@ -19,7 +20,7 @@ mixin _$CurrentWeather {
 /// Never call `toLocal()` on it or compare it with `DateTime.now()`.
  DateTime get time;/// °C.
  double get temperature;/// °C.
- double get apparentTemperature; WeatherCondition get condition; bool get isDay;/// km/h.
+ double get apparentTemperature;@JsonKey(unknownEnumValue: WeatherCondition.unknown) WeatherCondition get condition; bool get isDay;/// km/h.
  double get windSpeed;/// Degrees, 0 = north.
  int get windDirection;/// Relative humidity, %.
  int get humidity;/// mm.
@@ -30,6 +31,8 @@ mixin _$CurrentWeather {
 @pragma('vm:prefer-inline')
 $CurrentWeatherCopyWith<CurrentWeather> get copyWith => _$CurrentWeatherCopyWithImpl<CurrentWeather>(this as CurrentWeather, _$identity);
 
+  /// Serializes this CurrentWeather to a JSON map.
+  Map<String, dynamic> toJson();
 
 
 @override
@@ -38,7 +41,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is CurrentWeather&&(identical(other.time, _this.time) || other.time == _this.time)&&(identical(other.temperature, _this.temperature) || other.temperature == _this.temperature)&&(identical(other.apparentTemperature, _this.apparentTemperature) || other.apparentTemperature == _this.apparentTemperature)&&(identical(other.condition, _this.condition) || other.condition == _this.condition)&&(identical(other.isDay, _this.isDay) || other.isDay == _this.isDay)&&(identical(other.windSpeed, _this.windSpeed) || other.windSpeed == _this.windSpeed)&&(identical(other.windDirection, _this.windDirection) || other.windDirection == _this.windDirection)&&(identical(other.humidity, _this.humidity) || other.humidity == _this.humidity)&&(identical(other.precipitation, _this.precipitation) || other.precipitation == _this.precipitation)&&(identical(other.uvIndex, _this.uvIndex) || other.uvIndex == _this.uvIndex));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as CurrentWeather;
@@ -59,7 +62,7 @@ abstract mixin class $CurrentWeatherCopyWith<$Res>  {
   factory $CurrentWeatherCopyWith(CurrentWeather value, $Res Function(CurrentWeather) _then) = _$CurrentWeatherCopyWithImpl;
 @useResult
 $Res call({
- DateTime time, double temperature, double apparentTemperature, WeatherCondition condition, bool isDay, double windSpeed, int windDirection, int humidity, double precipitation, double? uvIndex
+ DateTime time, double temperature, double apparentTemperature,@JsonKey(unknownEnumValue: WeatherCondition.unknown) WeatherCondition condition, bool isDay, double windSpeed, int windDirection, int humidity, double precipitation, double? uvIndex
 });
 
 
@@ -173,7 +176,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime time,  double temperature,  double apparentTemperature,  WeatherCondition condition,  bool isDay,  double windSpeed,  int windDirection,  int humidity,  double precipitation,  double? uvIndex)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime time,  double temperature,  double apparentTemperature, @JsonKey(unknownEnumValue: WeatherCondition.unknown)  WeatherCondition condition,  bool isDay,  double windSpeed,  int windDirection,  int humidity,  double precipitation,  double? uvIndex)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CurrentWeather() when $default != null:
 return $default(_that.time,_that.temperature,_that.apparentTemperature,_that.condition,_that.isDay,_that.windSpeed,_that.windDirection,_that.humidity,_that.precipitation,_that.uvIndex);case _:
@@ -194,7 +197,7 @@ return $default(_that.time,_that.temperature,_that.apparentTemperature,_that.con
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime time,  double temperature,  double apparentTemperature,  WeatherCondition condition,  bool isDay,  double windSpeed,  int windDirection,  int humidity,  double precipitation,  double? uvIndex)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime time,  double temperature,  double apparentTemperature, @JsonKey(unknownEnumValue: WeatherCondition.unknown)  WeatherCondition condition,  bool isDay,  double windSpeed,  int windDirection,  int humidity,  double precipitation,  double? uvIndex)  $default,) {final _that = this;
 switch (_that) {
 case _CurrentWeather():
 return $default(_that.time,_that.temperature,_that.apparentTemperature,_that.condition,_that.isDay,_that.windSpeed,_that.windDirection,_that.humidity,_that.precipitation,_that.uvIndex);case _:
@@ -214,7 +217,7 @@ return $default(_that.time,_that.temperature,_that.apparentTemperature,_that.con
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime time,  double temperature,  double apparentTemperature,  WeatherCondition condition,  bool isDay,  double windSpeed,  int windDirection,  int humidity,  double precipitation,  double? uvIndex)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime time,  double temperature,  double apparentTemperature, @JsonKey(unknownEnumValue: WeatherCondition.unknown)  WeatherCondition condition,  bool isDay,  double windSpeed,  int windDirection,  int humidity,  double precipitation,  double? uvIndex)?  $default,) {final _that = this;
 switch (_that) {
 case _CurrentWeather() when $default != null:
 return $default(_that.time,_that.temperature,_that.apparentTemperature,_that.condition,_that.isDay,_that.windSpeed,_that.windDirection,_that.humidity,_that.precipitation,_that.uvIndex);case _:
@@ -226,11 +229,11 @@ return $default(_that.time,_that.temperature,_that.apparentTemperature,_that.con
 }
 
 /// @nodoc
-
+@JsonSerializable()
 
 class _CurrentWeather implements CurrentWeather {
-  const _CurrentWeather({required this.time, required this.temperature, required this.apparentTemperature, required this.condition, required this.isDay, required this.windSpeed, required this.windDirection, required this.humidity, required this.precipitation, this.uvIndex});
-  
+  const _CurrentWeather({required this.time, required this.temperature, required this.apparentTemperature, @JsonKey(unknownEnumValue: WeatherCondition.unknown) required this.condition, required this.isDay, required this.windSpeed, required this.windDirection, required this.humidity, required this.precipitation, this.uvIndex});
+  factory _CurrentWeather.fromJson(Map<String, dynamic> json) => _$CurrentWeatherFromJson(json);
 
 /// Wall-clock time at the location, stored as a UTC-flagged value.
 /// Never call `toLocal()` on it or compare it with `DateTime.now()`.
@@ -239,7 +242,7 @@ class _CurrentWeather implements CurrentWeather {
 @override final  double temperature;
 /// °C.
 @override final  double apparentTemperature;
-@override final  WeatherCondition condition;
+@override@JsonKey(unknownEnumValue: WeatherCondition.unknown) final  WeatherCondition condition;
 @override final  bool isDay;
 /// km/h.
 @override final  double windSpeed;
@@ -257,14 +260,17 @@ class _CurrentWeather implements CurrentWeather {
 @pragma('vm:prefer-inline')
 _$CurrentWeatherCopyWith<_CurrentWeather> get copyWith => __$CurrentWeatherCopyWithImpl<_CurrentWeather>(this, _$identity);
 
-
+@override
+Map<String, dynamic> toJson() {
+  return _$CurrentWeatherToJson(this, );
+}
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _CurrentWeather&&(identical(other.time, time) || other.time == time)&&(identical(other.temperature, temperature) || other.temperature == temperature)&&(identical(other.apparentTemperature, apparentTemperature) || other.apparentTemperature == apparentTemperature)&&(identical(other.condition, condition) || other.condition == condition)&&(identical(other.isDay, isDay) || other.isDay == isDay)&&(identical(other.windSpeed, windSpeed) || other.windSpeed == windSpeed)&&(identical(other.windDirection, windDirection) || other.windDirection == windDirection)&&(identical(other.humidity, humidity) || other.humidity == humidity)&&(identical(other.precipitation, precipitation) || other.precipitation == precipitation)&&(identical(other.uvIndex, uvIndex) || other.uvIndex == uvIndex));
 }
 
-
+@JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
     return Object.hash(runtimeType,time,temperature,apparentTemperature,condition,isDay,windSpeed,windDirection,humidity,precipitation,uvIndex);
@@ -283,7 +289,7 @@ abstract mixin class _$CurrentWeatherCopyWith<$Res> implements $CurrentWeatherCo
   factory _$CurrentWeatherCopyWith(_CurrentWeather value, $Res Function(_CurrentWeather) _then) = __$CurrentWeatherCopyWithImpl;
 @override @useResult
 $Res call({
- DateTime time, double temperature, double apparentTemperature, WeatherCondition condition, bool isDay, double windSpeed, int windDirection, int humidity, double precipitation, double? uvIndex
+ DateTime time, double temperature, double apparentTemperature,@JsonKey(unknownEnumValue: WeatherCondition.unknown) WeatherCondition condition, bool isDay, double windSpeed, int windDirection, int humidity, double precipitation, double? uvIndex
 });
 
 

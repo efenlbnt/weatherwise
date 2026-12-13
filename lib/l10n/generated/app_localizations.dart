@@ -828,6 +828,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A bit lighter than usual, as you prefer'**
   String get outfitReasonFeelsWarmPreference;
+
+  /// No description provided for @lastUpdatedJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated: just now'**
+  String get lastUpdatedJustNow;
+
+  /// No description provided for @lastUpdatedMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated: {count, plural, one{{count} minute ago} other{{count} minutes ago}}'**
+  String lastUpdatedMinutes(int count);
+
+  /// No description provided for @lastUpdatedHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated: {count, plural, one{{count} hour ago} other{{count} hours ago}}'**
+  String lastUpdatedHours(int count);
+
+  /// No description provided for @lastUpdatedDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated: {count, plural, one{{count} day ago} other{{count} days ago}}'**
+  String lastUpdatedDays(int count);
+
+  /// No description provided for @lastUpdatedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'{lastUpdated} · offline'**
+  String lastUpdatedOffline(String lastUpdated);
 }
 
 class _AppLocalizationsDelegate

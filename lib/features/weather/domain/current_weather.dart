@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:weatherwise/features/weather/domain/weather_condition.dart';
 
 part 'current_weather.freezed.dart';
+part 'current_weather.g.dart';
 
 @freezed
 abstract class CurrentWeather with _$CurrentWeather {
@@ -15,6 +16,7 @@ abstract class CurrentWeather with _$CurrentWeather {
 
     /// °C.
     required double apparentTemperature,
+    @JsonKey(unknownEnumValue: WeatherCondition.unknown)
     required WeatherCondition condition,
     required bool isDay,
 
@@ -31,4 +33,6 @@ abstract class CurrentWeather with _$CurrentWeather {
     required double precipitation,
     double? uvIndex,
   }) = _CurrentWeather;
+
+  factory fromJson(Map<String, dynamic> json) => _$CurrentWeatherFromJson(json);
 }

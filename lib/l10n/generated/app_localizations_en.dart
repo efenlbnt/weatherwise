@@ -436,4 +436,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get outfitReasonFeelsWarmPreference =>
       'A bit lighter than usual, as you prefer';
+
+  @override
+  String get lastUpdatedJustNow => 'Last updated: just now';
+
+  @override
+  String lastUpdatedMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes ago',
+      one: '$count minute ago',
+    );
+    return 'Last updated: $_temp0';
+  }
+
+  @override
+  String lastUpdatedHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '$count hour ago',
+    );
+    return 'Last updated: $_temp0';
+  }
+
+  @override
+  String lastUpdatedDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '$count day ago',
+    );
+    return 'Last updated: $_temp0';
+  }
+
+  @override
+  String lastUpdatedOffline(String lastUpdated) {
+    return '$lastUpdated · offline';
+  }
 }
