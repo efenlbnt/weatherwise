@@ -5,7 +5,7 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 | # | Adım | Durum | Tarih | Not |
 |---|---|---|---|---|
 | 01 | Proje iskeleti ve CI | ✅ Tamamlandı | 2026-12-13 | Web + Android debug derlemesi doğrulandı; iOS derlemesi doğrulanmadı (CocoaPods yok) |
-| 02 | Veri katmanı (Open-Meteo) | ⏳ Bekliyor | | |
+| 02 | Veri katmanı (Open-Meteo) | ✅ Tamamlandı | 2026-12-13 | 97 test, hepsi ağsız; gerçek API ile uçtan uca doğrulandı |
 | 03 | Konum ve şehir yönetimi | ⏳ Bekliyor | | |
 | 04 | Ana ekran: güncel, saatlik, 7 günlük | ⏳ Bekliyor | | |
 | 05 | Kıyafet öneri motoru | ⏳ Bekliyor | | |
@@ -22,7 +22,12 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 - 2026-12-13 — Flutter 3.50 şablonuna uyularak Material import'u `package:material_ui/material_ui.dart`; constructor'lar `const new({super.key});` sözdizimiyle (very_good_analysis 11).
 - 2026-12-13 — Adımlar kullanıcı onayıyla kesintisiz yürütülür; her adım doğrulanınca commit + `origin/main`'e push.
 - 2026-12-13 — Yerel doğrulama hedefleri: web (Chrome) ve Android debug APK. iOS için CocoaPods kurulmalı.
+- 2026-12-13 — API saatleri konumun duvar saatidir ve UTC bayraklı `DateTime` olarak tutulur (cihaz saat dilimi/DST kaymasını önlemek için). `toLocal()` çağrılmaz, `DateTime.now()` ile karşılaştırılmaz; "şu an" için `current.time` (+ `fetchedAt`'ten geçen süre) kullanılır. `utc_offset_seconds` şimdilik domain'e taşınmadı.
+- 2026-12-13 — Null `precipitation_probability` / `uv_index` (saatlik, günlük) → 0; `current.uvIndex` nullable (kutup gecesinde API null döner). Diğer zorunlu alanlarda null → `ParsingFailure` (sıcaklık/rüzgar sessizce 0 yapılmaz).
+- 2026-12-13 — `features/<f>/data/*_providers.dart` bağlama (composition) dosyalarıdır: presentation, repository provider'ına yalnız bu dosya üzerinden ulaşır ve yalnız domain arayüz tipini görür; katman kuralının tek istisnası budur.
+- 2026-12-13 — Repository hataları `AppFailure`'a çevrilir ve `dart:developer` `log` ile kaydedilir (sessizce yutulmaz).
+- 2026-12-13 — `build_runner` bu sürümde `--delete-conflicting-outputs` bayrağını yok sayıyor (zararsız uyarı).
 
 ## Son oturum
 <!-- Şef: her oturum sonunda 2-3 satırlık özet ve sıradaki adımı yaz -->
-2026-12-13 — Flutter SDK kuruldu, Adım 01 tamamlandı (iskelet, tema, CI, README taslağı, LICENSE). Sıradaki: Adım 02 — Veri katmanı (Open-Meteo).
+2026-12-13 — Flutter SDK kuruldu, Adım 01 tamamlandı (iskelet, tema, CI, README taslağı, LICENSE). Adım 02 tamamlandı (domain modelleri, Open-Meteo istemcisi, repository, testler). Sıradaki: Adım 03 — Konum ve şehir yönetimi.
