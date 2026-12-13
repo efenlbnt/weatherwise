@@ -44,7 +44,12 @@ jobs:
       # Golden files are rendered on macOS; rasterisation differs by a few
       # anti-aliased pixels on Linux, so they are verified locally instead.
       - name: Test
-        run: flutter test --exclude-tags golden
+        run: flutter test --coverage --exclude-tags golden
+
+      # Total line coverage (generated files excluded) must stay at or above
+      # 95%, and lib/features/outfit/domain/ at 100%.
+      - name: Check coverage
+        run: tool/coverage.sh 95
 
       - name: Build web
         run: flutter build web

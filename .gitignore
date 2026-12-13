@@ -50,3 +50,8 @@ app.*.map.json
 # Project specific
 .env
 .claude/settings.local.json
+
+# Signing secrets
+android/key.properties
+*.jks
+*.keystore
