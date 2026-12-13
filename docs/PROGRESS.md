@@ -8,7 +8,7 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 | 02 | Veri katmanı (Open-Meteo) | ✅ Tamamlandı | 2026-12-13 | 97 test, hepsi ağsız; gerçek API ile uçtan uca doğrulandı |
 | 03 | Konum ve şehir yönetimi | ✅ Tamamlandı | 2026-12-13 | 190 test. Web'de arama/ekleme elle doğrulandı; izin VERİLMİŞ tarayıcı konumu ve gerçek cihaz denemesi doğrulanmadı |
 | 04 | Ana ekran: güncel, saatlik, 7 günlük | ✅ Tamamlandı | 2026-12-13 | 358 test. Web'de telefon + geniş ekran elle doğrulandı; ekran görüntüleri `docs/media/` (adım 07'de yenilenecek). Tablet boyutu yalnız widget testiyle doğrulandı |
-| 05 | Kıyafet öneri motoru | ⏳ Bekliyor | | |
+| 05 | Kıyafet öneri motoru | ✅ Tamamlandı | 2026-12-13 | 506 test; motor domain'i satır kapsamı %100. Kart + detay sheet'i web'de elle doğrulandı. Web'de emoji fontu ilk açılışta geç yükleniyor (adım 07'de paketlenmiş ikonlarla çözülecek) |
 | 06 | Önbellek ve offline mod | ⏳ Bekliyor | | |
 | 07 | Dinamik arka planlar ve animasyonlar | ⏳ Bekliyor | | |
 | 08 | Ayarlar ve yerelleştirme | ⏳ Bekliyor | | |
@@ -38,7 +38,12 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 - 2026-12-13 — Saatlik bölümde sıcaklık eğrisi fl_chart `LineChart`; yağış barları sütun hizası için düz widget. İskelet shimmer paketi yerine opaklık nabzı (bağımlılık eklememek için).
 - 2026-12-13 — `material_ui` kendi `GlobalMaterialLocalizations.delegates`'ini ister (gen-l10n'in ürettiği liste tr'de hata verir); `app.dart` ve test yardımcıları buna göre. Fare ile sürükleme uygulama genelinde açık; web için tıklanabilir sayfa noktaları ve AppBar'da "Yenile" düğmesi var.
 - 2026-12-13 — Ortak boş/hata mesajı widget'ı `lib/core/widgets/message_view.dart` (`MessageView`).
+- 2026-12-13 — Kıyafet motoru TDD ile yazıldı: önce API iskeleti + 79 testlik spesifikasyon (kural tablosu test dosyasının başında), sonra tablo tabanlı uygulama (`_Band` enum'u + `_modifiers` listesi + adlandırılmış eşikler). Eşikler: bantlar 0/10/17/24/30 °C; yağış ≥ %50; rüzgar ≥ 30 km/sa; UV ≥ 6; günlük fark ≥ 10°; hassasiyet ±3°.
+- 2026-12-13 — Motor girdisi `outfitInputFrom(bundle, sensitivity)`: yağış olasılığı ve UV yalnız BUGÜNÜN KALAN saatlerinden (geçmiş saatler sayılmaz; gece güneş kremi önerilmez); saatlik veri yoksa günlük değerlere düşer.
+- 2026-12-13 — Hassasiyet seçimi şimdilik kıyafet detay sheet'inde (ayarlar ekranı adım 08'de de aynı `thermalSensitivityProvider`'ı kullanacak). Türkçe etiketler "Çabuk üşürüm / Normal / Çabuk ısınırım" ("Sıcak severim" ters anlaşılıyordu). Kaydetme hatası yalnız loglanır.
+- 2026-12-13 — İstisna: `OutfitCard` bir ConsumerWidget'tır (hassasiyeti provider'dan okur) ve saf sunum bileşeni `WeatherView` içine gömülüdür; bu yüzden widget testleri `ProviderScope` + `sensitivityRepositoryProvider` override'ı ister (`test/helpers/pump_app.dart`).
+- 2026-12-13 — Kullanıcı isteğiyle (kullanım limiti) kod/test/doküman yazan ajanlar Sonnet modeliyle çalıştırılıyor; `code-reviewer` ve şef mevcut modelde.
 
 ## Son oturum
 <!-- Şef: her oturum sonunda 2-3 satırlık özet ve sıradaki adımı yaz -->
-2026-12-13 — Flutter SDK kuruldu, Adım 01 tamamlandı (iskelet, tema, CI, README taslağı, LICENSE). Adım 02 tamamlandı (domain modelleri, Open-Meteo istemcisi, repository, testler). Adım 03 tamamlandı (konum servisi, kayıtlı şehirler, arama ve şehir yönetimi ekranları, provider'lar). Adım 04 tamamlandı (ana ekran: güncel durum, saatlik grafik, 7 günlük liste, detay kartları, şehirler arası kaydırma, yenileme). Sıradaki: Adım 05 — Kıyafet öneri motoru. Kullanıcıdan beklenen: konum iznini gerçek cihazda ve izin verilmiş tarayıcıda bir kez denemek.
+2026-12-13 — Flutter SDK kuruldu, Adım 01 tamamlandı (iskelet, tema, CI, README taslağı, LICENSE). Adım 02 tamamlandı (domain modelleri, Open-Meteo istemcisi, repository, testler). Adım 03 tamamlandı (konum servisi, kayıtlı şehirler, arama ve şehir yönetimi ekranları, provider'lar). Adım 04 tamamlandı (ana ekran: güncel durum, saatlik grafik, 7 günlük liste, detay kartları, şehirler arası kaydırma, yenileme). Adım 05 tamamlandı (saf Dart kıyafet motoru, "Bugün ne giymeli?" kartı + detay sheet'i, README bölümü). Sıradaki: Adım 06 — Önbellek ve offline mod. Kullanıcıdan beklenen: konum iznini gerçek cihazda ve izin verilmiş tarayıcıda bir kez denemek.

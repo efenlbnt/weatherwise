@@ -267,4 +267,173 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dailyForecastTitle => 'Daily forecast';
+
+  @override
+  String get outfitTitle => 'What to wear today?';
+
+  @override
+  String get outfitShowDetails => 'Show details';
+
+  @override
+  String get outfitCategoryTop => 'Top';
+
+  @override
+  String get outfitCategoryBottom => 'Bottom';
+
+  @override
+  String get outfitCategoryOuterwear => 'Outerwear';
+
+  @override
+  String get outfitCategoryFootwear => 'Footwear';
+
+  @override
+  String get outfitCategoryAccessories => 'Accessories';
+
+  @override
+  String get outfitReasonsTitle => 'Why?';
+
+  @override
+  String get outfitSensitivityTitle => 'How do you feel the temperature?';
+
+  @override
+  String get outfitSensitivityFeelsCold => 'I get cold';
+
+  @override
+  String get outfitSensitivityNeutral => 'Normal';
+
+  @override
+  String get outfitSensitivityFeelsWarm => 'I run warm';
+
+  @override
+  String get outfitItemTShirt => 'T-shirt';
+
+  @override
+  String get outfitItemLongSleeve => 'Long-sleeve top';
+
+  @override
+  String get outfitItemSweater => 'Sweater';
+
+  @override
+  String get outfitItemShorts => 'Shorts';
+
+  @override
+  String get outfitItemTrousers => 'Trousers';
+
+  @override
+  String get outfitItemThermalTrousers => 'Thermal trousers';
+
+  @override
+  String get outfitItemLightJacket => 'Light jacket';
+
+  @override
+  String get outfitItemRaincoat => 'Raincoat';
+
+  @override
+  String get outfitItemCoat => 'Coat';
+
+  @override
+  String get outfitItemWinterCoat => 'Winter coat';
+
+  @override
+  String get outfitItemSandals => 'Sandals';
+
+  @override
+  String get outfitItemSneakers => 'Sneakers';
+
+  @override
+  String get outfitItemBoots => 'Boots';
+
+  @override
+  String get outfitItemUmbrella => 'Umbrella';
+
+  @override
+  String get outfitItemSunglasses => 'Sunglasses';
+
+  @override
+  String get outfitItemSunscreen => 'Sunscreen';
+
+  @override
+  String get outfitItemSunHat => 'Sun hat';
+
+  @override
+  String get outfitItemBeanie => 'Beanie';
+
+  @override
+  String get outfitItemScarf => 'Scarf';
+
+  @override
+  String get outfitItemGloves => 'Gloves';
+
+  @override
+  String outfitReasonSnowAt(String percent, String time) {
+    return '$percent chance of snow around $time — wear boots';
+  }
+
+  @override
+  String outfitReasonSnow(String percent) {
+    return '$percent chance of snow today — wear boots';
+  }
+
+  @override
+  String outfitReasonRainAt(String percent, String time) {
+    return '$percent chance of rain around $time — take an umbrella';
+  }
+
+  @override
+  String outfitReasonRain(String percent) {
+    return '$percent chance of rain today — take an umbrella';
+  }
+
+  @override
+  String outfitReasonFreezing(String temperature) {
+    return 'Feels like $temperature — bundle up';
+  }
+
+  @override
+  String outfitReasonHot(String temperature) {
+    return 'Feels like $temperature — dress as lightly as you can';
+  }
+
+  @override
+  String outfitReasonWindy(String speed) {
+    return 'Wind $speed — it will feel cooler';
+  }
+
+  @override
+  String outfitReasonHighUv(String index) {
+    return 'UV $index — put on sunscreen';
+  }
+
+  @override
+  String outfitReasonBigTemperatureSwing(String low, String high) {
+    return '$low to $high today — dress in layers';
+  }
+
+  @override
+  String outfitReasonCold(String temperature) {
+    return 'Feels like $temperature — dress warmly';
+  }
+
+  @override
+  String outfitReasonCool(String temperature) {
+    return 'Feels like $temperature — bring a light layer';
+  }
+
+  @override
+  String outfitReasonMild(String temperature) {
+    return 'Feels like $temperature — comfortable weather';
+  }
+
+  @override
+  String outfitReasonWarm(String temperature) {
+    return 'Feels like $temperature — dress lightly';
+  }
+
+  @override
+  String get outfitReasonFeelsColdPreference =>
+      'A bit warmer than usual, as you prefer';
+
+  @override
+  String get outfitReasonFeelsWarmPreference =>
+      'A bit lighter than usual, as you prefer';
 }

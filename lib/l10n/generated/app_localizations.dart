@@ -546,6 +546,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Daily forecast'**
   String get dailyForecastTitle;
+
+  /// No description provided for @outfitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What to wear today?'**
+  String get outfitTitle;
+
+  /// No description provided for @outfitShowDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Show details'**
+  String get outfitShowDetails;
+
+  /// No description provided for @outfitCategoryTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Top'**
+  String get outfitCategoryTop;
+
+  /// No description provided for @outfitCategoryBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom'**
+  String get outfitCategoryBottom;
+
+  /// No description provided for @outfitCategoryOuterwear.
+  ///
+  /// In en, this message translates to:
+  /// **'Outerwear'**
+  String get outfitCategoryOuterwear;
+
+  /// No description provided for @outfitCategoryFootwear.
+  ///
+  /// In en, this message translates to:
+  /// **'Footwear'**
+  String get outfitCategoryFootwear;
+
+  /// No description provided for @outfitCategoryAccessories.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessories'**
+  String get outfitCategoryAccessories;
+
+  /// No description provided for @outfitReasonsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why?'**
+  String get outfitReasonsTitle;
+
+  /// No description provided for @outfitSensitivityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you feel the temperature?'**
+  String get outfitSensitivityTitle;
+
+  /// No description provided for @outfitSensitivityFeelsCold.
+  ///
+  /// In en, this message translates to:
+  /// **'I get cold'**
+  String get outfitSensitivityFeelsCold;
+
+  /// No description provided for @outfitSensitivityNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get outfitSensitivityNeutral;
+
+  /// No description provided for @outfitSensitivityFeelsWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'I run warm'**
+  String get outfitSensitivityFeelsWarm;
+
+  /// No description provided for @outfitItemTShirt.
+  ///
+  /// In en, this message translates to:
+  /// **'T-shirt'**
+  String get outfitItemTShirt;
+
+  /// No description provided for @outfitItemLongSleeve.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-sleeve top'**
+  String get outfitItemLongSleeve;
+
+  /// No description provided for @outfitItemSweater.
+  ///
+  /// In en, this message translates to:
+  /// **'Sweater'**
+  String get outfitItemSweater;
+
+  /// No description provided for @outfitItemShorts.
+  ///
+  /// In en, this message translates to:
+  /// **'Shorts'**
+  String get outfitItemShorts;
+
+  /// No description provided for @outfitItemTrousers.
+  ///
+  /// In en, this message translates to:
+  /// **'Trousers'**
+  String get outfitItemTrousers;
+
+  /// No description provided for @outfitItemThermalTrousers.
+  ///
+  /// In en, this message translates to:
+  /// **'Thermal trousers'**
+  String get outfitItemThermalTrousers;
+
+  /// No description provided for @outfitItemLightJacket.
+  ///
+  /// In en, this message translates to:
+  /// **'Light jacket'**
+  String get outfitItemLightJacket;
+
+  /// No description provided for @outfitItemRaincoat.
+  ///
+  /// In en, this message translates to:
+  /// **'Raincoat'**
+  String get outfitItemRaincoat;
+
+  /// No description provided for @outfitItemCoat.
+  ///
+  /// In en, this message translates to:
+  /// **'Coat'**
+  String get outfitItemCoat;
+
+  /// No description provided for @outfitItemWinterCoat.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter coat'**
+  String get outfitItemWinterCoat;
+
+  /// No description provided for @outfitItemSandals.
+  ///
+  /// In en, this message translates to:
+  /// **'Sandals'**
+  String get outfitItemSandals;
+
+  /// No description provided for @outfitItemSneakers.
+  ///
+  /// In en, this message translates to:
+  /// **'Sneakers'**
+  String get outfitItemSneakers;
+
+  /// No description provided for @outfitItemBoots.
+  ///
+  /// In en, this message translates to:
+  /// **'Boots'**
+  String get outfitItemBoots;
+
+  /// No description provided for @outfitItemUmbrella.
+  ///
+  /// In en, this message translates to:
+  /// **'Umbrella'**
+  String get outfitItemUmbrella;
+
+  /// No description provided for @outfitItemSunglasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunglasses'**
+  String get outfitItemSunglasses;
+
+  /// No description provided for @outfitItemSunscreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunscreen'**
+  String get outfitItemSunscreen;
+
+  /// No description provided for @outfitItemSunHat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun hat'**
+  String get outfitItemSunHat;
+
+  /// No description provided for @outfitItemBeanie.
+  ///
+  /// In en, this message translates to:
+  /// **'Beanie'**
+  String get outfitItemBeanie;
+
+  /// No description provided for @outfitItemScarf.
+  ///
+  /// In en, this message translates to:
+  /// **'Scarf'**
+  String get outfitItemScarf;
+
+  /// No description provided for @outfitItemGloves.
+  ///
+  /// In en, this message translates to:
+  /// **'Gloves'**
+  String get outfitItemGloves;
+
+  /// No description provided for @outfitReasonSnowAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} chance of snow around {time} — wear boots'**
+  String outfitReasonSnowAt(String percent, String time);
+
+  /// No description provided for @outfitReasonSnow.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} chance of snow today — wear boots'**
+  String outfitReasonSnow(String percent);
+
+  /// No description provided for @outfitReasonRainAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} chance of rain around {time} — take an umbrella'**
+  String outfitReasonRainAt(String percent, String time);
+
+  /// No description provided for @outfitReasonRain.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} chance of rain today — take an umbrella'**
+  String outfitReasonRain(String percent);
+
+  /// No description provided for @outfitReasonFreezing.
+  ///
+  /// In en, this message translates to:
+  /// **'Feels like {temperature} — bundle up'**
+  String outfitReasonFreezing(String temperature);
+
+  /// No description provided for @outfitReasonHot.
+  ///
+  /// In en, this message translates to:
+  /// **'Feels like {temperature} — dress as lightly as you can'**
+  String outfitReasonHot(String temperature);
+
+  /// No description provided for @outfitReasonWindy.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind {speed} — it will feel cooler'**
+  String outfitReasonWindy(String speed);
+
+  /// No description provided for @outfitReasonHighUv.
+  ///
+  /// In en, this message translates to:
+  /// **'UV {index} — put on sunscreen'**
+  String outfitReasonHighUv(String index);
+
+  /// No description provided for @outfitReasonBigTemperatureSwing.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} to {high} today — dress in layers'**
+  String outfitReasonBigTemperatureSwing(String low, String high);
+
+  /// No description provided for @outfitReasonCold.
+  ///
+  /// In en, this message translates to:
+  /// **'Feels like {temperature} — dress warmly'**
+  String outfitReasonCold(String temperature);
+
+  /// No description provided for @outfitReasonCool.
+  ///
+  /// In en, this message translates to:
+  /// **'Feels like {temperature} — bring a light layer'**
+  String outfitReasonCool(String temperature);
+
+  /// No description provided for @outfitReasonMild.
+  ///
+  /// In en, this message translates to:
+  /// **'Feels like {temperature} — comfortable weather'**
+  String outfitReasonMild(String temperature);
+
+  /// No description provided for @outfitReasonWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Feels like {temperature} — dress lightly'**
+  String outfitReasonWarm(String temperature);
+
+  /// No description provided for @outfitReasonFeelsColdPreference.
+  ///
+  /// In en, this message translates to:
+  /// **'A bit warmer than usual, as you prefer'**
+  String get outfitReasonFeelsColdPreference;
+
+  /// No description provided for @outfitReasonFeelsWarmPreference.
+  ///
+  /// In en, this message translates to:
+  /// **'A bit lighter than usual, as you prefer'**
+  String get outfitReasonFeelsWarmPreference;
 }
 
 class _AppLocalizationsDelegate

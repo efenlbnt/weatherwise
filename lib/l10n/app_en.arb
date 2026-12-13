@@ -189,5 +189,152 @@
       }
     }
   },
-  "dailyForecastTitle": "Daily forecast"
+  "dailyForecastTitle": "Daily forecast",
+  "outfitTitle": "What to wear today?",
+  "outfitShowDetails": "Show details",
+  "outfitCategoryTop": "Top",
+  "outfitCategoryBottom": "Bottom",
+  "outfitCategoryOuterwear": "Outerwear",
+  "outfitCategoryFootwear": "Footwear",
+  "outfitCategoryAccessories": "Accessories",
+  "outfitReasonsTitle": "Why?",
+  "outfitSensitivityTitle": "How do you feel the temperature?",
+  "outfitSensitivityFeelsCold": "I get cold",
+  "outfitSensitivityNeutral": "Normal",
+  "outfitSensitivityFeelsWarm": "I run warm",
+  "outfitItemTShirt": "T-shirt",
+  "outfitItemLongSleeve": "Long-sleeve top",
+  "outfitItemSweater": "Sweater",
+  "outfitItemShorts": "Shorts",
+  "outfitItemTrousers": "Trousers",
+  "outfitItemThermalTrousers": "Thermal trousers",
+  "outfitItemLightJacket": "Light jacket",
+  "outfitItemRaincoat": "Raincoat",
+  "outfitItemCoat": "Coat",
+  "outfitItemWinterCoat": "Winter coat",
+  "outfitItemSandals": "Sandals",
+  "outfitItemSneakers": "Sneakers",
+  "outfitItemBoots": "Boots",
+  "outfitItemUmbrella": "Umbrella",
+  "outfitItemSunglasses": "Sunglasses",
+  "outfitItemSunscreen": "Sunscreen",
+  "outfitItemSunHat": "Sun hat",
+  "outfitItemBeanie": "Beanie",
+  "outfitItemScarf": "Scarf",
+  "outfitItemGloves": "Gloves",
+  "outfitReasonSnowAt": "{percent} chance of snow around {time} — wear boots",
+  "@outfitReasonSnowAt": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitReasonSnow": "{percent} chance of snow today — wear boots",
+  "@outfitReasonSnow": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitReasonRainAt": "{percent} chance of rain around {time} — take an umbrella",
+  "@outfitReasonRainAt": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitReasonRain": "{percent} chance of rain today — take an umbrella",
+  "@outfitReasonRain": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitReasonFreezing": "Feels like {temperature} — bundle up",
+  "@outfitReasonFreezing": {
+    "placeholders": {
+      "temperature": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitReasonHot": "Feels like {temperature} — dress as lightly as you can",
+  "@outfitReasonHot": {
+    "placeholders": {
+      "temperature": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitReasonWindy": "Wind {speed} — it will feel cooler",
+  "@outfitReasonWindy": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitReasonHighUv": "UV {index} — put on sunscreen",
+  "@outfitReasonHighUv": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitReasonBigTemperatureSwing": "{low} to {high} today — dress in layers",
+  "@outfitReasonBigTemperatureSwing": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitReasonCold": "Feels like {temperature} — dress warmly",
+  "@outfitReasonCold": {
+    "placeholders": {
+      "temperature": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitReasonCool": "Feels like {temperature} — bring a light layer",
+  "@outfitReasonCool": {
+    "placeholders": {
+      "temperature": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitReasonMild": "Feels like {temperature} — comfortable weather",
+  "@outfitReasonMild": {
+    "placeholders": {
+      "temperature": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitReasonWarm": "Feels like {temperature} — dress lightly",
+  "@outfitReasonWarm": {
+    "placeholders": {
+      "temperature": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitReasonFeelsColdPreference": "A bit warmer than usual, as you prefer",
+  "outfitReasonFeelsWarmPreference": "A bit lighter than usual, as you prefer"
 }

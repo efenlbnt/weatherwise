@@ -266,4 +266,173 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dailyForecastTitle => 'Günlük tahmin';
+
+  @override
+  String get outfitTitle => 'Bugün ne giymeli?';
+
+  @override
+  String get outfitShowDetails => 'Ayrıntıları göster';
+
+  @override
+  String get outfitCategoryTop => 'Üst';
+
+  @override
+  String get outfitCategoryBottom => 'Alt';
+
+  @override
+  String get outfitCategoryOuterwear => 'Dış giyim';
+
+  @override
+  String get outfitCategoryFootwear => 'Ayakkabı';
+
+  @override
+  String get outfitCategoryAccessories => 'Aksesuarlar';
+
+  @override
+  String get outfitReasonsTitle => 'Neden?';
+
+  @override
+  String get outfitSensitivityTitle => 'Sıcaklık hassasiyetin';
+
+  @override
+  String get outfitSensitivityFeelsCold => 'Çabuk üşürüm';
+
+  @override
+  String get outfitSensitivityNeutral => 'Normal';
+
+  @override
+  String get outfitSensitivityFeelsWarm => 'Çabuk ısınırım';
+
+  @override
+  String get outfitItemTShirt => 'Tişört';
+
+  @override
+  String get outfitItemLongSleeve => 'Uzun kollu üst';
+
+  @override
+  String get outfitItemSweater => 'Kazak';
+
+  @override
+  String get outfitItemShorts => 'Şort';
+
+  @override
+  String get outfitItemTrousers => 'Pantolon';
+
+  @override
+  String get outfitItemThermalTrousers => 'Termal pantolon';
+
+  @override
+  String get outfitItemLightJacket => 'İnce ceket';
+
+  @override
+  String get outfitItemRaincoat => 'Yağmurluk';
+
+  @override
+  String get outfitItemCoat => 'Mont';
+
+  @override
+  String get outfitItemWinterCoat => 'Kalın mont';
+
+  @override
+  String get outfitItemSandals => 'Sandalet';
+
+  @override
+  String get outfitItemSneakers => 'Spor ayakkabı';
+
+  @override
+  String get outfitItemBoots => 'Bot';
+
+  @override
+  String get outfitItemUmbrella => 'Şemsiye';
+
+  @override
+  String get outfitItemSunglasses => 'Güneş gözlüğü';
+
+  @override
+  String get outfitItemSunscreen => 'Güneş kremi';
+
+  @override
+  String get outfitItemSunHat => 'Şapka';
+
+  @override
+  String get outfitItemBeanie => 'Bere';
+
+  @override
+  String get outfitItemScarf => 'Atkı';
+
+  @override
+  String get outfitItemGloves => 'Eldiven';
+
+  @override
+  String outfitReasonSnowAt(String percent, String time) {
+    return 'Saat $time civarında $percent kar ihtimali — bot giy';
+  }
+
+  @override
+  String outfitReasonSnow(String percent) {
+    return 'Bugün $percent kar ihtimali — bot giy';
+  }
+
+  @override
+  String outfitReasonRainAt(String percent, String time) {
+    return 'Saat $time civarında $percent yağmur ihtimali — şemsiye al';
+  }
+
+  @override
+  String outfitReasonRain(String percent) {
+    return 'Bugün $percent yağmur ihtimali — şemsiye al';
+  }
+
+  @override
+  String outfitReasonFreezing(String temperature) {
+    return 'Hissedilen $temperature — sıkı giyin';
+  }
+
+  @override
+  String outfitReasonHot(String temperature) {
+    return 'Hissedilen $temperature — olabildiğince ince giyin';
+  }
+
+  @override
+  String outfitReasonWindy(String speed) {
+    return 'Rüzgar $speed — daha serin hissedilir';
+  }
+
+  @override
+  String outfitReasonHighUv(String index) {
+    return 'UV $index — güneş kremi sür';
+  }
+
+  @override
+  String outfitReasonBigTemperatureSwing(String low, String high) {
+    return 'Gün içinde $low – $high — kat kat giyin';
+  }
+
+  @override
+  String outfitReasonCold(String temperature) {
+    return 'Hissedilen $temperature — kalın giyin';
+  }
+
+  @override
+  String outfitReasonCool(String temperature) {
+    return 'Hissedilen $temperature — üstüne ince bir şey al';
+  }
+
+  @override
+  String outfitReasonMild(String temperature) {
+    return 'Hissedilen $temperature — rahat bir hava';
+  }
+
+  @override
+  String outfitReasonWarm(String temperature) {
+    return 'Hissedilen $temperature — ince giyin';
+  }
+
+  @override
+  String get outfitReasonFeelsColdPreference =>
+      'Tercihine göre biraz daha kalın önerdik';
+
+  @override
+  String get outfitReasonFeelsWarmPreference =>
+      'Tercihine göre biraz daha ince önerdik';
 }

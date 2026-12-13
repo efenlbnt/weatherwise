@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:weatherwise/features/outfit/presentation/outfit_card.dart';
 import 'package:weatherwise/features/weather/domain/weather_bundle.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/current_conditions.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/daily_forecast_list.dart';
@@ -32,6 +33,7 @@ class WeatherView extends StatelessWidget {
       bundle: bundle,
       locationName: locationName,
     );
+    final outfit = OutfitCard(bundle: bundle);
     final hourly = HourlyForecastSection(hourly: bundle.hourly);
     final daily = DailyForecastList(daily: bundle.daily);
     final details = WeatherDetailsGrid(bundle: bundle);
@@ -54,7 +56,7 @@ class WeatherView extends StatelessWidget {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           spacing: 24,
-                          children: [current, details],
+                          children: [current, outfit, details],
                         ),
                       ),
                       Expanded(
@@ -71,6 +73,8 @@ class WeatherView extends StatelessWidget {
                     children: [
                       current,
                       const SizedBox(height: 24),
+                      outfit,
+                      const SizedBox(height: _spacing),
                       hourly,
                       const SizedBox(height: _spacing),
                       daily,

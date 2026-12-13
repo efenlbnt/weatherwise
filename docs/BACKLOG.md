@@ -16,3 +16,6 @@ Kapsam dışı ama ileride yapılabilecek fikirler.
 - Saatlik grafikte ekran okuyucu için saat saat değerler (şu an tek özet cümlesi)
 - Geniş ekranda iki sütunlu yükleme iskeleti; klavye ok tuşları / ok düğmeleriyle şehir değiştirme
 - Geç gelen GPS konumu ekrandaki şehri değiştirmesin (kullanıcı henüz seçim yapmadıysa ilk konuma atlıyor)
+- Kıyafet motoru: eşik ile gösterim yuvarlaması tutarlılığı (9,6° "10°" yazılıyor ama soğuk bandında; UV 5,5 "6 / Yüksek" ama `highUv` değil)
+- Kıyafet motoru: sıcaklık farkı da günün kalan saatlerinden hesaplansın; rüzgarlı yağmurda şemsiye yerine yalnız yağmurluk
+- Hassasiyet kaydedilemezse kullanıcıya bildirim; detay sheet'i açıkken gelen yenilemeyi yansıtma

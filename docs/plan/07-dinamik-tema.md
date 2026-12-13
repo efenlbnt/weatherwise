@@ -18,6 +18,9 @@ Gruplar sırayla yürür (A → B → C). Aynı gruptaki görevler paralel ajanl
 ### Kapanış
 - [ ] **T4** · `code-reviewer` — Adımın diff'ini incele; kritik bulgular ilgili ajana düzelttirilir.
 
+## Şefe notlar (adım 05'ten)
+- Kıyafet kartındaki emojiler web'de ilk açılışta geç yükleniyor (font çalışma anında iniyor, ~20 sn boş kutu) ve bazıları zayıf eşleşiyor (bere/kazak/dört dış giyim aynı). T2 kapsamında kıyafet parçaları için de uygulamayla paketlenen ikonlar değerlendirilsin.
+
 ## Kabul kriterleri
 - [ ] Animasyonlar profil modunda 60 fps (DevTools ile kontrol)
 - [ ] 'Hareketi azalt' sistem ayarı açıksa animasyonlar kapanıyor

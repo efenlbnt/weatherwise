@@ -9,6 +9,7 @@ import 'package:weatherwise/core/error/result.dart';
 import 'package:weatherwise/features/locations/data/locations_providers.dart';
 import 'package:weatherwise/features/locations/domain/location_service.dart';
 import 'package:weatherwise/features/locations/presentation/locations_controller.dart';
+import 'package:weatherwise/features/outfit/data/outfit_providers.dart';
 import 'package:weatherwise/features/weather/data/weather_providers.dart';
 import 'package:weatherwise/features/weather/domain/location.dart';
 import 'package:weatherwise/features/weather/domain/weather_bundle.dart';
@@ -64,6 +65,9 @@ void main() {
           ),
           savedLocationsRepositoryProvider.overrideWithValue(
             FakeSavedLocationsRepository(saved),
+          ),
+          sensitivityRepositoryProvider.overrideWithValue(
+            FakeSensitivityRepository(),
           ),
           weatherRepositoryProvider.overrideWithValue(weather),
         ],

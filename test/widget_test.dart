@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:weatherwise/app/app.dart';
 import 'package:weatherwise/core/error/result.dart';
 import 'package:weatherwise/features/locations/data/locations_providers.dart';
+import 'package:weatherwise/features/outfit/data/outfit_providers.dart';
 import 'package:weatherwise/features/weather/data/weather_providers.dart';
 import 'package:weatherwise/features/weather/presentation/home_page.dart';
 import 'package:weatherwise/features/weather/presentation/widgets/current_conditions.dart';
@@ -24,6 +25,9 @@ void main() {
           ),
           savedLocationsRepositoryProvider.overrideWithValue(
             FakeSavedLocationsRepository(),
+          ),
+          sensitivityRepositoryProvider.overrideWithValue(
+            FakeSensitivityRepository(),
           ),
           weatherRepositoryProvider.overrideWithValue(
             FakeWeatherRepository(

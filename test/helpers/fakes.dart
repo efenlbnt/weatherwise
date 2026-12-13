@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:weatherwise/core/error/result.dart';
 import 'package:weatherwise/features/locations/domain/location_service.dart';
 import 'package:weatherwise/features/locations/domain/saved_locations_repository.dart';
+import 'package:weatherwise/features/outfit/domain/sensitivity_repository.dart';
+import 'package:weatherwise/features/outfit/domain/thermal_sensitivity.dart';
 import 'package:weatherwise/features/weather/domain/location.dart';
 import 'package:weatherwise/features/weather/domain/weather_bundle.dart';
 import 'package:weatherwise/features/weather/domain/weather_repository.dart';
@@ -44,6 +46,33 @@ class FakeSavedLocationsRepository implements SavedLocationsRepository {
     saves.add([...locations]);
     if (saveError case final error?) throw error;
     stored = [...locations];
+  }
+}
+
+/// Keeps the sensitivity in memory and records every [save].
+class FakeSensitivityRepository implements SensitivityRepository {
+  new([this.stored = ThermalSensitivity.neutral]);
+
+  ThermalSensitivity stored;
+  final List<ThermalSensitivity> saves = [];
+
+  /// When set, [save] throws it instead of storing.
+  Exception? saveError;
+
+  /// When set, [load] throws it.
+  Exception? loadError;
+
+  @override
+  Future<ThermalSensitivity> load() async {
+    if (loadError case final error?) throw error;
+    return stored;
+  }
+
+  @override
+  Future<void> save(ThermalSensitivity sensitivity) async {
+    saves.add(sensitivity);
+    if (saveError case final error?) throw error;
+    stored = sensitivity;
   }
 }
 
