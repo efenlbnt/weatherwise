@@ -18,5 +18,12 @@ abstract class Location with _$Location {
     String? timezone,
   }) = _Location;
 
+  const new _();
+
   factory fromJson(Map<String, dynamic> json) => _$LocationFromJson(json);
+
+  /// Id of the device's own position, which has no geocoding entry.
+  static const currentLocationId = 0;
+
+  bool get isCurrent => id == currentLocationId;
 }

@@ -1,0 +1,64 @@
+{
+  "@@locale": "en",
+  "appTitle": "WeatherWise",
+  "retry": "Try again",
+  "errorNetwork": "Check your internet connection and try again.",
+  "errorGeneric": "Something went wrong. Please try again.",
+  "citySearchHint": "Search for a city",
+  "citySearchClear": "Clear search",
+  "citySearchPrompt": "Type a city name to find it",
+  "citySearchNoResults": "No cities found for “{query}”",
+  "@citySearchNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "citySearchErrorTitle": "Couldn't search for cities",
+  "citySearchAdd": "Add {name}",
+  "@citySearchAdd": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "citySearchAlreadySaved": "{name} is already saved",
+  "@citySearchAlreadySaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savedLocationsEmptyTitle": "No cities yet",
+  "savedLocationsEmptyBody": "Search for a city and add it to see it here.",
+  "savedLocationsRemove": "Remove {name}",
+  "@savedLocationsRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savedLocationsTitle": "Cities",
+  "savedLocationsAdd": "Add city",
+  "savedLocationsErrorTitle": "Couldn't load your cities",
+  "currentLocation": "Current location",
+  "currentLocationLoading": "Finding your location…",
+  "currentLocationPermissionDenied": "Location access isn't allowed",
+  "currentLocationServiceDisabled": "Location services are turned off",
+  "currentLocationUnavailable": "Couldn't get your location",
+  "citySearchTitle": "Add a city",
+  "citySearchAdded": "{name} added",
+  "@citySearchAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNoLocationTitle": "No location yet",
+  "homeNoLocationBody": "Add a city to see its weather."
+}

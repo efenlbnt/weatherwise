@@ -222,8 +222,8 @@ return $default(_that.id,_that.name,_that.latitude,_that.longitude,_that.country
 /// @nodoc
 @JsonSerializable()
 
-class _Location implements Location {
-  const _Location({required this.id, required this.name, required this.latitude, required this.longitude, this.country, this.admin1, this.timezone});
+class _Location extends Location {
+  const _Location({required this.id, required this.name, required this.latitude, required this.longitude, this.country, this.admin1, this.timezone}): super._();
   factory _Location.fromJson(Map<String, dynamic> json) => _$LocationFromJson(json);
 
 /// Open-Meteo geocoding id.

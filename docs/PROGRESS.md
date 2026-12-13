@@ -6,7 +6,7 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 |---|---|---|---|---|
 | 01 | Proje iskeleti ve CI | ✅ Tamamlandı | 2026-12-13 | Web + Android debug derlemesi doğrulandı; iOS derlemesi doğrulanmadı (CocoaPods yok) |
 | 02 | Veri katmanı (Open-Meteo) | ✅ Tamamlandı | 2026-12-13 | 97 test, hepsi ağsız; gerçek API ile uçtan uca doğrulandı |
-| 03 | Konum ve şehir yönetimi | ⏳ Bekliyor | | |
+| 03 | Konum ve şehir yönetimi | ✅ Tamamlandı | 2026-12-13 | 190 test. Web'de arama/ekleme elle doğrulandı; izin VERİLMİŞ tarayıcı konumu ve gerçek cihaz denemesi doğrulanmadı |
 | 04 | Ana ekran: güncel, saatlik, 7 günlük | ⏳ Bekliyor | | |
 | 05 | Kıyafet öneri motoru | ⏳ Bekliyor | | |
 | 06 | Önbellek ve offline mod | ⏳ Bekliyor | | |
@@ -27,7 +27,12 @@ Durumlar: ⏳ Bekliyor · 🚧 Devam ediyor · ✅ Tamamlandı · ⏸️ Ertelen
 - 2026-12-13 — `features/<f>/data/*_providers.dart` bağlama (composition) dosyalarıdır: presentation, repository provider'ına yalnız bu dosya üzerinden ulaşır ve yalnız domain arayüz tipini görür; katman kuralının tek istisnası budur.
 - 2026-12-13 — Repository hataları `AppFailure`'a çevrilir ve `dart:developer` `log` ile kaydedilir (sessizce yutulmaz).
 - 2026-12-13 — `build_runner` bu sürümde `--delete-conflicting-outputs` bayrağını yok sayıyor (zararsız uyarı).
+- 2026-12-13 — l10n altyapısı (ARB tr/en + `flutter gen-l10n`, çıktı `lib/l10n/generated/`, commit'li) adım 08'den adım 03'e çekildi; ekran metinleri baştan ARB'ye yazılıyor. Adım 08'de dil seçimi/ayarlar kalır.
+- 2026-12-13 — Mevcut GPS konumu `Location(id: 0, name: '')` (`Location.isCurrent`); Open-Meteo'da ters geocoding olmadığı için adı UI'da `currentLocation` ARB etiketi.
+- 2026-12-13 — Kayıtlı şehirler `shared_preferences` (`SharedPreferencesAsync`) ile tek JSON anahtarında. Okuma hatası fırlatılır (boş liste dönüp veriyi ezmemek için), bozuk veri `[]`. `savedLocationsProvider` otomatik retry yapmaz; mutasyonlar kalıcı yazılamazsa `false` döner ve kullanıcıya hata gösterilir.
+- 2026-12-13 — View widget'ları saf sunum bileşenidir (veri + callback); provider bağlantısı `*_page.dart` dosyalarında.
+- 2026-12-13 — Web'de izin reddi türleri ayırt edilemediği için "ayarları aç" yok; denied/deniedForever tek mesaj + "tekrar dene". Android'de yalnız `ACCESS_COARSE_LOCATION`.
 
 ## Son oturum
 <!-- Şef: her oturum sonunda 2-3 satırlık özet ve sıradaki adımı yaz -->
-2026-12-13 — Flutter SDK kuruldu, Adım 01 tamamlandı (iskelet, tema, CI, README taslağı, LICENSE). Adım 02 tamamlandı (domain modelleri, Open-Meteo istemcisi, repository, testler). Sıradaki: Adım 03 — Konum ve şehir yönetimi.
+2026-12-13 — Flutter SDK kuruldu, Adım 01 tamamlandı (iskelet, tema, CI, README taslağı, LICENSE). Adım 02 tamamlandı (domain modelleri, Open-Meteo istemcisi, repository, testler). Adım 03 tamamlandı (konum servisi, kayıtlı şehirler, arama ve şehir yönetimi ekranları, provider'lar). Sıradaki: Adım 04 — Ana ekran. Kullanıcıdan beklenen: konum iznini gerçek cihazda ve izin verilmiş tarayıcıda bir kez denemek.
